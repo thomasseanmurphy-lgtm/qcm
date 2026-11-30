@@ -1,9 +1,9 @@
 {
- "title": "QCM Positionnement — CS Soudage (27 novembre 2026)",
- "desc": "Test de positionnement. Écrivez votre nom et prénom, répondez aux 30 questions, puis appuyez sur Terminer.",
- "classe": "CS SOUDAGE",
+ "title": "QCM Positionnement — BTS MS2 CL2 (rattrapage, 30 novembre 2026)",
+ "desc": "Test de positionnement. Écrivez votre nom et prénom, répondez aux 20 questions, puis appuyez sur Terminer.",
+ "classe": "BTS MS2 CL2",
  "slot": 1,
- "updated": "27/11/2026 10:32",
- "build": "2026-11-27T10:32:00",
- "source": "/Users/thomasmurphy/Documents/COURS/3.UIMM/1. GROUPES/2026-2027/CS SOUDAGE/Evaluation/2026.11.27 Positionnement A2-B1/QCM_Positionnement_CS_SOUDAGE.html"
+ "updated": "30/11/2026 08:41",
+ "build": "2026-11-30T08:41:52",
+ "source": "/Users/thomasmurphy/Documents/COURS/3.UIMM/1. GROUPES/2026-2027/MS2 CL2/Evaluation/2026.11.30 Positionnement en ligne (rattrapage CHOPARD)/QCM_Positionnement_MS2CL2_en_ligne.html"
 }
