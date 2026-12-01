@@ -1,9 +1,9 @@
 {
- "title": "QCM Positionnement — BTS MS2 CL2 (rattrapage, 30 novembre 2026)",
- "desc": "Test de positionnement. Écrivez votre nom et prénom, répondez aux 20 questions, puis appuyez sur Terminer.",
- "classe": "BTS MS2 CL2",
+ "title": "Quick Check 2 — Bac Pro 1ère + 2nde Logistique (1er décembre 2026)",
+ "desc": "Écrivez votre nom et prénom, répondez aux 20 questions, puis appuyez sur Terminer.",
+ "classe": "BAC 1ère",
  "slot": 1,
- "updated": "30/11/2026 08:41",
- "build": "2026-11-30T08:41:52",
- "source": "/Users/thomasmurphy/Documents/COURS/3.UIMM/1. GROUPES/2026-2027/MS2 CL2/Evaluation/2026.11.30 Positionnement en ligne (rattrapage CHOPARD)/QCM_Positionnement_MS2CL2_en_ligne.html"
+ "updated": "01/12/2026 11:34",
+ "build": "2026-12-01T11:34:00",
+ "source": "/Users/thomasmurphy/Documents/COURS/2.AFTRAL/1.GROUPE/2026-2027/BAC 1ère/Evaluation/2026.12.01 Quick Check 2/QuickCheck2_BAC1ERE.html"
 }
