@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex, nofollow">
-<title>QCM de reprise — The Last Signal: the past and the words</title>
+<title>Mini QCM — Was / were</title>
 <style>
   :root { --ink:#2a2a2a; --muted:#6b6357; --hair:#e2ddd3; --parch:#f5f0e8; --gold:#a8854a; --green:#4a6b4a; --red:#9a3b3b; --bg:#faf8f4; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -63,9 +63,9 @@
 <body class="notranslate" translate="no">
 <div class="wrap">
   <header>
-    <div class="eyebrow">UIMM Dijon · Anglais · BTS CPRP 1 · 11 décembre 2026</div>
-    <h1>QCM de reprise — The Last Signal: the past and the words</h1>
-    <p class="sub">Le past simple (affirmatif, didn&#x27;t, questions avec did) avec des phrases de l&#x27;histoire, et le vocabulaire des trois derniers cours. 20 questions · note /20 · coefficient 0,1 · environ 15 min.</p>
+    <div class="eyebrow">UIMM Dijon · Anglais · BTS ELEC 1 CL2 · entraînement</div>
+    <h1>Mini QCM — Was / were</h1>
+    <p class="sub">was, were, wasn&#x27;t, weren&#x27;t : dix phrases du chantier, au passé. 10 questions · note /20 · coefficient 0,1 · environ 10 min.</p>
   </header>
 
   <div class="card">
@@ -74,12 +74,12 @@
     <div class="note" id="nameNote"></div>
   </div>
 
-  <div class="consigne"><b>Consigne.</b> Une seule réponse par question. Répondez seul, sans traducteur et sans la fiche. Une réponse au hasard vaut mieux qu&#x27;une question vide.</div>
+  <div class="consigne"><b>Consigne.</b> Une seule réponse par question. Regardez d&#x27;abord le sujet : une seule personne ou chose, ou plusieurs ? Puis lisez la fin de la phrase : positif ou négatif ?</div>
 
   <div id="quiz"></div>
 
   <div class="actions">
-    <div class="progress" id="prog">0 / 20 réponses</div>
+    <div class="progress" id="prog">0 / 10 réponses</div>
     <div class="note" id="progNote" style="text-align:center;margin-top:0">Le bouton « Terminer » apparaîtra quand toutes les questions auront une réponse.</div>
     <div id="finish" hidden>
       <button class="btn btn-main" id="submitBtn" data-act="submit">Terminer et envoyer mon résultat</button>
@@ -110,17 +110,17 @@
     <button class="btn btn-sec" id="resetBtn" data-act="reset">Recommencer le QCM</button>
   </div>
 
-  <footer>UIMM Dijon · QCM de reprise — The Last Signal: the past and the words · BTS CPRP 1 · 2026.12.11 · Thomas Murphy</footer>
+  <footer>UIMM Dijon · Mini QCM — Was / were · BTS ELEC 1 CL2 · 2026.12.11 · Thomas Murphy</footer>
 </div>
 
 <script>
-var Q = [{"n": 1, "prompt": "Elias ______ (fix) a small generator and a broken radio.", "opts": [{"L": "A", "t": "fix"}, {"L": "B", "t": "was fix"}, {"L": "C", "t": "fixed"}, {"L": "D", "t": "did fixed"}], "part": "A · Past simple", "partLabel": "Partie A — Past simple", "theme": "Past simple"}, {"n": 2, "prompt": "He ______ (go) down a metal ladder.", "opts": [{"L": "A", "t": "went"}, {"L": "B", "t": "goed"}, {"L": "C", "t": "gone"}, {"L": "D", "t": "did went"}], "part": "A · Past simple", "partLabel": "Partie A — Past simple", "theme": "Past simple"}, {"n": 3, "prompt": "He ______ (take) his map and left the garage.", "opts": [{"L": "A", "t": "taked"}, {"L": "B", "t": "taken"}, {"L": "C", "t": "was take"}, {"L": "D", "t": "took"}], "part": "A · Past simple", "partLabel": "Partie A — Past simple", "theme": "Past simple"}, {"n": 4, "prompt": "Elias grabbed a wrench and ______ (hold) it tight.", "opts": [{"L": "A", "t": "holded"}, {"L": "B", "t": "held"}, {"L": "C", "t": "hold"}, {"L": "D", "t": "did held"}], "part": "A · Past simple", "partLabel": "Partie A — Past simple", "theme": "Past simple"}, {"n": 5, "prompt": "The zombie ______ (fall) to the ground and stopped moving.", "opts": [{"L": "A", "t": "falled"}, {"L": "B", "t": "fallen"}, {"L": "C", "t": "fell"}, {"L": "D", "t": "was fall"}], "part": "A · Past simple", "partLabel": "Partie A — Past simple", "theme": "Past simple"}, {"n": 6, "prompt": "He ______ (see) black letters on the wall.", "opts": [{"L": "A", "t": "saw"}, {"L": "B", "t": "seen"}, {"L": "C", "t": "sawed"}, {"L": "D", "t": "did saw"}], "part": "A · Past simple", "partLabel": "Partie A — Past simple", "theme": "Past simple"}, {"n": 7, "prompt": "Elias hid behind a car. The creatures ______ (not / see) him.", "opts": [{"L": "A", "t": "didn't saw"}, {"L": "B", "t": "didn't seen"}, {"L": "C", "t": "weren't see"}, {"L": "D", "t": "didn't see"}], "part": "B · didn't", "partLabel": "Partie B — didn't", "theme": "didn't + base"}, {"n": 8, "prompt": "He ______ (not / go) back into the tunnel.", "opts": [{"L": "A", "t": "didn't went"}, {"L": "B", "t": "didn't go"}, {"L": "C", "t": "not went"}, {"L": "D", "t": "wasn't go"}], "part": "B · didn't", "partLabel": "Partie B — didn't", "theme": "didn't + base"}, {"n": 9, "prompt": "Where ______? — In an old garage.", "opts": [{"L": "A", "t": "did Elias hide"}, {"L": "B", "t": "did Elias hid"}, {"L": "C", "t": "Elias hid"}, {"L": "D", "t": "hid Elias"}], "part": "C · Questions", "partLabel": "Partie C — Questions with did", "theme": "Questions avec did"}, {"n": 10, "prompt": "______ a red light on the tower? — Yes, he did.", "opts": [{"L": "A", "t": "Did he saw"}, {"L": "B", "t": "Was he see"}, {"L": "C", "t": "Did he see"}, {"L": "D", "t": "Does he saw"}], "part": "C · Questions", "partLabel": "Partie C — Questions with did", "theme": "Questions avec did"}, {"n": 11, "prompt": "lisse = ______", "opts": [{"L": "A", "t": "sharp"}, {"L": "B", "t": "smooth"}, {"L": "C", "t": "thin"}, {"L": "D", "t": "wide"}], "part": "D · Vocabulary", "partLabel": "Partie D — Vocabulary", "theme": "Vocabulaire"}, {"n": 12, "prompt": "flou = ______", "opts": [{"L": "A", "t": "sharp"}, {"L": "B", "t": "smooth"}, {"L": "C", "t": "famous"}, {"L": "D", "t": "blurry"}], "part": "D · Vocabulary", "partLabel": "Partie D — Vocabulary", "theme": "Vocabulaire"}, {"n": 13, "prompt": "un bord = ______", "opts": [{"L": "A", "t": "an edge"}, {"L": "B", "t": "a shape"}, {"L": "C", "t": "a lens"}, {"L": "D", "t": "a mirror"}], "part": "D · Vocabulary", "partLabel": "Partie D — Vocabulary", "theme": "Vocabulaire"}, {"n": 14, "prompt": "une forme = ______", "opts": [{"L": "A", "t": "an edge"}, {"L": "B", "t": "a shuttle"}, {"L": "C", "t": "a shape"}, {"L": "D", "t": "a mistake"}], "part": "D · Vocabulary", "partLabel": "Partie D — Vocabulary", "theme": "Vocabulaire"}, {"n": 15, "prompt": "un entrepôt = ______", "opts": [{"L": "A", "t": "a manhole"}, {"L": "B", "t": "a warehouse"}, {"L": "C", "t": "a broadcast"}, {"L": "D", "t": "a door"}], "part": "D · Vocabulary", "partLabel": "Partie D — Vocabulary", "theme": "Vocabulaire"}, {"n": 16, "prompt": "une lampe de poche = ______", "opts": [{"L": "A", "t": "a broadcast"}, {"L": "B", "t": "a wrench"}, {"L": "C", "t": "a lens"}, {"L": "D", "t": "a flashlight"}], "part": "D · Vocabulary", "partLabel": "Partie D — Vocabulary", "theme": "Vocabulaire"}, {"n": 17, "prompt": "une clé (l'outil) = ______", "opts": [{"L": "A", "t": "a wrench"}, {"L": "B", "t": "a skull"}, {"L": "C", "t": "a flashlight"}, {"L": "D", "t": "a shell"}], "part": "D · Vocabulary", "partLabel": "Partie D — Vocabulary", "theme": "Vocabulaire"}, {"n": 18, "prompt": "blessé = ______", "opts": [{"L": "A", "t": "hidden"}, {"L": "B", "t": "blurry"}, {"L": "C", "t": "wounded"}, {"L": "D", "t": "famous"}], "part": "D · Vocabulary", "partLabel": "Partie D — Vocabulary", "theme": "Vocabulaire"}, {"n": 19, "prompt": "se répandre = ______", "opts": [{"L": "A", "t": "to hide"}, {"L": "B", "t": "to swing"}, {"L": "C", "t": "to sneak"}, {"L": "D", "t": "to spread"}], "part": "D · Vocabulary", "partLabel": "Partie D — Vocabulary", "theme": "Vocabulaire"}, {"n": 20, "prompt": "une plaque d'égout = ______", "opts": [{"L": "A", "t": "a warehouse door"}, {"L": "B", "t": "a manhole cover"}, {"L": "C", "t": "a bullet shell"}, {"L": "D", "t": "a metal ladder"}], "part": "D · Vocabulary", "partLabel": "Partie D — Vocabulary", "theme": "Vocabulaire"}];
-var TEST_NAME = "QCM de reprise — The Last Signal: the past and the words · BTS CPRP 1 · 2026.12.11", CLASS_NAME = "BTS CPRP 1", TEACHER = "Thomas.sean.murphy@gmail.com", MAIL_SUBJECT = "QCM de reprise Anglais CPRP1 — {name}";
-var FIXED_NAME = "", SHORT_PREFIX = "QCM2-CPRP1-20261211";
-var API = "https://qcm-api.thomas-sean-murphy.workers.dev", QCM_ID = "QCM2-CPRP1-20261211";   // API vide = ancien circuit (correction dans la page + code par email)
-var STORE = "qcm_cprp1_20261211" + (FIXED_NAME ? "_" + FIXED_NAME.replace(/[^A-Za-z0-9]+/g, "_") : "");
+var Q = [{"n": 1, "prompt": "Yesterday, I ______ at the job site at 7 a.m.", "opts": [{"L": "A", "t": "were"}, {"L": "B", "t": "was"}, {"L": "C", "t": "wasn't"}, {"L": "D", "t": "weren't"}], "part": "Was / were", "partLabel": "Was / were", "theme": "Was / were"}, {"n": 2, "prompt": "The two apprentices ______ late this morning: they arrived at 8:30, not at 8:00.", "opts": [{"L": "A", "t": "was"}, {"L": "B", "t": "wasn't"}, {"L": "C", "t": "weren't"}, {"L": "D", "t": "were"}], "part": "Was / were", "partLabel": "Was / were", "theme": "Was / were"}, {"n": 3, "prompt": "The breaker ______ on: there was no power in the room.", "opts": [{"L": "A", "t": "wasn't"}, {"L": "B", "t": "was"}, {"L": "C", "t": "were"}, {"L": "D", "t": "weren't"}], "part": "Was / were", "partLabel": "Was / were", "theme": "Was / were"}, {"n": 4, "prompt": "______ the tools in the van last night?", "opts": [{"L": "A", "t": "Was"}, {"L": "B", "t": "Did"}, {"L": "C", "t": "Were"}, {"L": "D", "t": "Are"}], "part": "Was / were", "partLabel": "Was / were", "theme": "Was / were"}, {"n": 5, "prompt": "My tutor ______ happy with my work: he said “Good job!”", "opts": [{"L": "A", "t": "were"}, {"L": "B", "t": "was"}, {"L": "C", "t": "wasn't"}, {"L": "D", "t": "weren't"}], "part": "Was / were", "partLabel": "Was / were", "theme": "Was / were"}, {"n": 6, "prompt": "The cables ______ long enough, so we ordered new ones.", "opts": [{"L": "A", "t": "weren't"}, {"L": "B", "t": "wasn't"}, {"L": "C", "t": "was"}, {"L": "D", "t": "were"}], "part": "Was / were", "partLabel": "Was / were", "theme": "Was / were"}, {"n": 7, "prompt": "______ the door of the panel open when you arrived?", "opts": [{"L": "A", "t": "Were"}, {"L": "B", "t": "Did"}, {"L": "C", "t": "Is"}, {"L": "D", "t": "Was"}], "part": "Was / were", "partLabel": "Was / were", "theme": "Was / were"}, {"n": 8, "prompt": "We ______ in the workshop yesterday: we were at a customer's house.", "opts": [{"L": "A", "t": "wasn't"}, {"L": "B", "t": "was"}, {"L": "C", "t": "weren't"}, {"L": "D", "t": "were"}], "part": "Was / were", "partLabel": "Was / were", "theme": "Was / were"}, {"n": 9, "prompt": "There ______ three outlets in the kitchen.", "opts": [{"L": "A", "t": "were"}, {"L": "B", "t": "was"}, {"L": "C", "t": "wasn't"}, {"L": "D", "t": "weren't"}], "part": "Was / were", "partLabel": "Was / were", "theme": "Was / were"}, {"n": 10, "prompt": "The ladder ______ in the van: I looked everywhere, but I didn't find it.", "opts": [{"L": "A", "t": "was"}, {"L": "B", "t": "were"}, {"L": "C", "t": "weren't"}, {"L": "D", "t": "wasn't"}], "part": "Was / were", "partLabel": "Was / were", "theme": "Was / were"}];
+var TEST_NAME = "Mini QCM — Was / were · BTS ELEC 1 CL2 · 2026.12.11", CLASS_NAME = "BTS ELEC 1 CL2", TEACHER = "Thomas.sean.murphy@gmail.com", MAIL_SUBJECT = "Mini QCM was / were ELEC1 CL2 — {name}";
+var FIXED_NAME = "", SHORT_PREFIX = "QCMWW-ELEC1CL2-20261211";
+var API = "https://qcm-api.thomas-sean-murphy.workers.dev", QCM_ID = "QCMWW-ELEC1CL2-20261211";   // API vide = ancien circuit (correction dans la page + code par email)
+var STORE = "qcm_elec1cl2_20261211_waswere" + (FIXED_NAME ? "_" + FIXED_NAME.replace(/[^A-Za-z0-9]+/g, "_") : "");
 var LAST = null;
-var BUILD = "2026-12-11T10:20:44";   // horodatage de qcm.py html ; comparé à current.json pour remplacer une page en cache
+var BUILD = "2026-12-11T13:22:34";   // horodatage de qcm.py html ; comparé à current.json pour remplacer une page en cache
 var TEXT_AS_IMAGE = true;
 var TXT_FONT = "17px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif", TXT_LH = 25;
 
