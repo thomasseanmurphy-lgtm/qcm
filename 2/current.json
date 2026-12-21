@@ -1,9 +1,9 @@
 {
- "title": "Évaluation — Programme depuis la rentrée",
- "desc": "",
- "classe": "BTS MS2 CL1",
+ "title": "Listening quiz — Industrial robots (Atomic Frontier) — BTS MS2 CL2 (21 décembre 2026)",
+ "desc": "Quiz de compréhension orale sur la vidéo Atomic Frontier. Écrivez votre nom, répondez pendant la vidéo, puis appuyez sur Terminer.",
+ "classe": "BTS MS2 CL2",
  "slot": 2,
- "updated": "18/12/2026 08:35",
- "build": "2026-12-18T08:35:49",
- "source": "/Users/thomasmurphy/Documents/COURS/3.UIMM/1. GROUPES/2026-2027/MS2 CL1/Evaluation/2026.12.18 Interrogation/Evaluation_MS2CL1.html"
+ "updated": "21/12/2026 10:57",
+ "build": "2026-12-21T10:57:23",
+ "source": "/Users/thomasmurphy/Documents/COURS/3.UIMM/1. GROUPES/2026-2027/MS2 CL2/Evaluation/2026.12.21 Quiz video Industrial robots/Quiz_Industrial_Robots_MS2CL2.html"
 }
