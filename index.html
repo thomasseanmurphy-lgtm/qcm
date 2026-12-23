@@ -50,13 +50,13 @@
   <form id="f" novalidate>
     <div class="consigne">
       <p><b>Questionnaire anonyme.</b> Votre nom, votre adresse email et l'heure de votre réponse ne sont pas enregistrés.</p>
-      <p>Choisissez une seule réponse par question. Les questions 9 et 10 sont facultatives.</p>
+      <p>Choisissez une seule réponse par question. Les questions 7 et 8 sont facultatives.</p>
     </div>
     <div id="choix"></div>
-    <div class="q"><label for="q9">9. Qu'est-ce qui vous a été le plus utile aujourd'hui ?</label>
-      <textarea id="q9" maxlength="1500" autocomplete="off"></textarea></div>
-    <div class="q"><label for="q10">10. Qu'aimeriez-vous changer ou ajouter pour les prochaines séances ?</label>
-      <textarea id="q10" maxlength="1500" autocomplete="off"></textarea>
+    <div class="q"><label for="q7">7. Qu'est-ce qui vous a été le plus utile aujourd'hui ?</label>
+      <textarea id="q7" maxlength="1500" autocomplete="off"></textarea></div>
+    <div class="q"><label for="q8">8. Qu'aimeriez-vous changer ou ajouter pour les prochaines séances ?</label>
+      <textarea id="q8" maxlength="1500" autocomplete="off"></textarea>
       <p class="note">Pour rester anonyme, n'écrivez rien qui permette de vous identifier.</p></div>
     <div id="msg" role="alert"></div>
     <button class="btn" id="go" type="submit">Envoyer mes réponses</button>
@@ -64,7 +64,7 @@
   <div class="q" id="merci" tabindex="-1" hidden><h2>Merci !</h2><p>Vos réponses ont bien été envoyées. Vous pouvez fermer cette page.</p></div>
 </div>
 <script>
-var BUILD = "2026-12-23T12:05:08";
+var BUILD = "2026-12-23T12:10:18";
 var API = "https://avis-api.thomas-sean-murphy.workers.dev/avis/ENI-20261223";
 var SENT = "avis_eni_20261223_envoye";
 var S5 = ["Très satisfait(e)", "Satisfait(e)", "Neutre", "Insatisfait(e)", "Très insatisfait(e)"];
@@ -72,11 +72,9 @@ var Q = [
   ["Quelle est votre satisfaction globale quant à la qualité de ce cours ?", S5],
   ["Le contenu du cours a-t-il répondu à vos attentes ?", S5],
   ["Les explications de l'enseignant étaient-elles claires ?", S5],
-  ["Comment évaluez-vous les échanges et la participation pendant le cours ?", S5],
   ["L'activité Juice Bottling Line vous a-t-elle été utile pour décrire un processus en anglais ?", S5],
   ["La discussion sur l'IA (connexion aux modèles, gestion du contexte, IA locale) vous a-t-elle intéressé(e) ?", S5],
-  ["Le rythme du cours était :", ["Trop lent", "Adapté", "Trop rapide"]],
-  ["Le niveau d'anglais était :", ["Trop facile", "Adapté", "Trop difficile"]]
+  ["Le rythme du cours était :", ["Trop lent", "Adapté", "Trop rapide"]]
 ];
 var $ = function (id) { return document.getElementById(id); };
 $("choix").innerHTML = Q.map(function (q, i) {
@@ -100,7 +98,7 @@ $("f").addEventListener("submit", function (e) {
     $("msg").textContent = (miss.length > 1 ? "Il manque une réponse aux questions " : "Il manque une réponse à la question ") + miss.join(", ") + ".";
     $("q" + miss[0]).scrollIntoView({ block: "center" }); return;
   }
-  body.q9 = $("q9").value; body.q10 = $("q10").value;
+  body.q7 = $("q7").value; body.q8 = $("q8").value;
   $("msg").textContent = ""; $("go").disabled = true; $("go").textContent = "Envoi en cours…";
   fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "omit", referrerPolicy: "no-referrer", body: JSON.stringify(body) })
     .then(function (r) { return r.json(); })
