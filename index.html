@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex, nofollow">
-<title>Quick Check 3 — Vocabulary &amp; grammar</title>
+<title>QCM — Positionnement</title>
 <style>
   :root { --ink:#2a2a2a; --muted:#6b6357; --hair:#e2ddd3; --parch:#f5f0e8; --gold:#a8854a; --green:#4a6b4a; --red:#9a3b3b; --bg:#faf8f4; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -31,6 +31,7 @@
   .q .stem b { font-family:Georgia, serif; color:var(--muted); margin-right:8px; }
   .img .q .stem { display:flex; align-items:flex-start; }
   .img .q .stem b { flex:none; line-height:25px; }
+  .q input.tr { margin-top:10px; font-size:17px; }
   canvas.txt { display:block; flex:1 1 auto; width:100%; min-width:0; }
   .opt { display:flex; align-items:center; gap:12px; padding:10px 8px; border-radius:8px; cursor:pointer; font-size:17px; border:1px solid transparent; }
   .opt:active { background:var(--parch); }
@@ -63,9 +64,9 @@
 <body class="notranslate" translate="no">
 <div class="wrap">
   <header>
-    <div class="eyebrow">AFTRAL Dijon · Anglais · Bac Pro Logistique 1ère + 2nde · 17 décembre 2026</div>
-    <h1>Quick Check 3 — Vocabulary &amp; grammar</h1>
-    <p class="sub">Dix minutes en début de cours : le vocabulaire du texte « Lina and the Robots » et la grammaire du rapport du 1er décembre (adverbes de fréquence, in / at / on, there is / there was, to + verbe), plus le présent et le passé. Une seule réponse par question. 20 questions · note /20 · coefficient 0,5 · environ 10 min.</p>
+    <div class="eyebrow">UIMM Dijon · Anglais · ENI · 23 décembre 2026</div>
+    <h1>QCM — Positionnement</h1>
+    <p class="sub">Voix passive, vocabulaire d&#x27;une ligne de production, connecteurs, forme des mots et structures plus avancées. Ce test sert à construire le cours, pas à sanctionner. 30 questions · note /20 · coefficient 0,1 · environ 30 min.</p>
   </header>
 
   <div class="card">
@@ -74,12 +75,12 @@
     <div class="note" id="nameNote"></div>
   </div>
 
-  <div class="consigne"><b>Consigne.</b> Une seule réponse par question. Répondez seul, sans traducteur et sans le rapport.</div>
+  <div class="consigne"><b>Consigne.</b> Une seule réponse par question. Répondez seul, sans traducteur : ce test sert à adapter le cours à votre niveau. Une réponse au hasard vaut mieux qu&#x27;une question vide.</div>
 
   <div id="quiz"></div>
 
   <div class="actions">
-    <div class="progress" id="prog">0 / 20 réponses</div>
+    <div class="progress" id="prog">0 / 30 réponses</div>
     <div class="note" id="progNote" style="text-align:center;margin-top:0">Le bouton « Terminer » apparaîtra quand toutes les questions auront une réponse.</div>
     <div id="finish" hidden>
       <button class="btn btn-main" id="submitBtn" data-act="submit">Terminer et envoyer mon résultat</button>
@@ -110,17 +111,19 @@
     <button class="btn btn-sec" id="resetBtn" data-act="reset">Recommencer le QCM</button>
   </div>
 
-  <footer>AFTRAL Dijon · Quick Check 3 — Vocabulary &amp; grammar · BAC 1ère · 2026.12.17 · Thomas Murphy</footer>
+  <footer>UIMM Dijon · QCM — Positionnement · ENI · 2026.12.23 · Thomas Murphy</footer>
 </div>
 
 <script>
-var Q = [{"n": 1, "prompt": "« Le camion est parti à l'heure. » = The truck left ______.", "opts": [{"L": "A", "t": "at the hour"}, {"L": "B", "t": "on time"}, {"L": "C", "t": "at time"}, {"L": "D", "t": "on hour"}], "part": "A · Vocabulaire", "partLabel": "Partie A — Vocabulary : le mot en anglais", "theme": "on time"}, {"n": 2, "prompt": "« Hier, le camion est parti à six heures. » = Yesterday, the truck ______ at six o'clock.", "opts": [{"L": "A", "t": "leaved"}, {"L": "B", "t": "parted"}, {"L": "C", "t": "leave"}, {"L": "D", "t": "left"}], "part": "A · Vocabulaire", "partLabel": "Partie A — Vocabulary : le mot en anglais", "theme": "to leave → left"}, {"n": 3, "prompt": "« Les robots ont besoin des gens. » = The robots ______ people.", "opts": [{"L": "A", "t": "need"}, {"L": "B", "t": "have need"}, {"L": "C", "t": "need of"}, {"L": "D", "t": "want"}], "part": "A · Vocabulaire", "partLabel": "Partie A — Vocabulary : le mot en anglais", "theme": "to need"}, {"n": 4, "prompt": "« Lina travaille dans une grande entreprise. » = Lina works at a big ______.", "opts": [{"L": "A", "t": "society"}, {"L": "B", "t": "customer"}, {"L": "C", "t": "company"}, {"L": "D", "t": "office"}], "part": "A · Vocabulaire", "partLabel": "Partie A — Vocabulary : le mot en anglais", "theme": "a company"}, {"n": 5, "prompt": "« Les ouvriers portaient les cartons à la main. » = The workers carried the boxes ______.", "opts": [{"L": "A", "t": "at the hand"}, {"L": "B", "t": "by hand"}, {"L": "C", "t": "with hand"}, {"L": "D", "t": "on hands"}], "part": "A · Vocabulaire", "partLabel": "Partie A — Vocabulary : le mot en anglais", "theme": "by hand"}, {"n": 6, "prompt": "« Lina ne marche pas beaucoup. » = Lina doesn't walk ______.", "opts": [{"L": "A", "t": "a lot of"}, {"L": "B", "t": "very"}, {"L": "C", "t": "lot"}, {"L": "D", "t": "a lot"}], "part": "A · Vocabulaire", "partLabel": "Partie A — Vocabulary : le mot en anglais", "theme": "a lot"}, {"n": 7, "prompt": "(souvent) Karim ______ the forklift.", "opts": [{"L": "A", "t": "often drives"}, {"L": "B", "t": "drives often"}, {"L": "C", "t": "often drive"}, {"L": "D", "t": "is often drive"}], "part": "B · Grammaire", "partLabel": "Partie B — Grammar", "theme": "avant le verbe, après am / is / are"}, {"n": 8, "prompt": "(jamais) The trucks ______ late.", "opts": [{"L": "A", "t": "never are"}, {"L": "B", "t": "are not never"}, {"L": "C", "t": "are never"}, {"L": "D", "t": "never is"}], "part": "B · Grammaire", "partLabel": "Partie B — Grammar", "theme": "avant le verbe, après am / is / are"}, {"n": 9, "prompt": "Lina works on Saturday two times a year. She ______ works on Saturday.", "opts": [{"L": "A", "t": "often"}, {"L": "B", "t": "rarely"}, {"L": "C", "t": "always"}, {"L": "D", "t": "never"}], "part": "B · Grammaire", "partLabel": "Partie B — Grammar", "theme": "always, often, sometimes, rarely, never"}, {"n": 10, "prompt": "The truck arrives ______ Monday ______ six o'clock.", "opts": [{"L": "A", "t": "at … on"}, {"L": "B", "t": "in … at"}, {"L": "C", "t": "on … in"}, {"L": "D", "t": "on … at"}], "part": "B · Grammaire", "partLabel": "Partie B — Grammar", "theme": "in + mois, année, moment de la journée · at + heure · on + jour"}, {"n": 11, "prompt": "We start ______ seven o'clock ______ the morning.", "opts": [{"L": "A", "t": "at … in"}, {"L": "B", "t": "at … on"}, {"L": "C", "t": "in … at"}, {"L": "D", "t": "on … in"}], "part": "B · Grammaire", "partLabel": "Partie B — Grammar", "theme": "in + mois, année, moment de la journée · at + heure · on + jour"}, {"n": 12, "prompt": "Lina doesn't work ______ Friday afternoon.", "opts": [{"L": "A", "t": "in"}, {"L": "B", "t": "at"}, {"L": "C", "t": "on"}, {"L": "D", "t": "to"}], "part": "B · Grammaire", "partLabel": "Partie B — Grammar", "theme": "in + mois, année, moment de la journée · at + heure · on + jour"}, {"n": 13, "prompt": "Lina lives ______ Dijon. Now, she is ______ work.", "opts": [{"L": "A", "t": "at … in"}, {"L": "B", "t": "in … at"}, {"L": "C", "t": "in … in"}, {"L": "D", "t": "on … at"}], "part": "B · Grammaire", "partLabel": "Partie B — Grammar", "theme": "in = dedans · at = à un endroit précis · on = posé dessus"}, {"n": 14, "prompt": "Today, ______ sixteen robots in the warehouse.", "opts": [{"L": "A", "t": "there is"}, {"L": "B", "t": "there were"}, {"L": "C", "t": "they are"}, {"L": "D", "t": "there are"}], "part": "B · Grammaire", "partLabel": "Partie B — Grammar", "theme": "there is + un seul · there are + plusieurs"}, {"n": 15, "prompt": "Yesterday, ______ a problem at the dock.", "opts": [{"L": "A", "t": "there was"}, {"L": "B", "t": "there is"}, {"L": "C", "t": "there were"}, {"L": "D", "t": "it had"}], "part": "B · Grammaire", "partLabel": "Partie B — Grammar", "theme": "there was + un seul · there were + plusieurs"}, {"n": 16, "prompt": "Last week, ______ three trucks at the dock.", "opts": [{"L": "A", "t": "there was"}, {"L": "B", "t": "there are"}, {"L": "C", "t": "there were"}, {"L": "D", "t": "it had"}], "part": "B · Grammaire", "partLabel": "Partie B — Grammar", "theme": "there was + un seul · there were + plusieurs"}, {"n": 17, "prompt": "« Lina veut travailler avec les robots. » = Lina ______ with the robots.", "opts": [{"L": "A", "t": "wants work"}, {"L": "B", "t": "wants to work"}, {"L": "C", "t": "wants to works"}, {"L": "D", "t": "want to work"}], "part": "B · Grammaire", "partLabel": "Partie B — Grammar", "theme": "to + verbe à la base"}, {"n": 18, "prompt": "Lina ______ a lot. The robots bring the boxes to her.", "opts": [{"L": "A", "t": "don't walk"}, {"L": "B", "t": "doesn't walks"}, {"L": "C", "t": "not walk"}, {"L": "D", "t": "doesn't walk"}], "part": "B · Grammaire", "partLabel": "Partie B — Grammar", "theme": "doesn't + base verbale"}, {"n": 19, "prompt": "Two years ago, the company ______ the robots.", "opts": [{"L": "A", "t": "bought"}, {"L": "B", "t": "buyed"}, {"L": "C", "t": "buys"}, {"L": "D", "t": "buy"}], "part": "B · Grammaire", "partLabel": "Partie B — Grammar", "theme": "buy → bought"}, {"n": 20, "prompt": "Yesterday, the robot stopped and ______.", "opts": [{"L": "A", "t": "didn't moved"}, {"L": "B", "t": "doesn't move"}, {"L": "C", "t": "didn't move"}, {"L": "D", "t": "don't move"}], "part": "B · Grammaire", "partLabel": "Partie B — Grammar", "theme": "didn't + base verbale"}];
-var TEST_NAME = "Quick Check 3 — Vocabulary & grammar · BAC 1ère · 2026.12.17", CLASS_NAME = "BAC 1ère", TEACHER = "Thomas.sean.murphy@gmail.com", MAIL_SUBJECT = "Quick Check 3 Anglais BAC 1ère — {name}";
-var FIXED_NAME = "", SHORT_PREFIX = "QC3-BAC1ERE-20261217";
-var API = "https://qcm-api.thomas-sean-murphy.workers.dev", QCM_ID = "QC3-BAC1ERE-20261217";   // API vide = ancien circuit (correction dans la page + code par email)
-var STORE = "qcm_bac1ere_qc3_20261217" + (FIXED_NAME ? "_" + FIXED_NAME.replace(/[^A-Za-z0-9]+/g, "_") : "");
+var Q = [{"n": 1, "prompt": "In the first step, each bottle ______ with clean water.", "opts": [{"L": "A", "t": "washes"}, {"L": "B", "t": "is washed"}, {"L": "C", "t": "is washing"}, {"L": "D", "t": "are washed"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 2, "prompt": "The finished bottles ______ in boxes before they leave the factory.", "opts": [{"L": "A", "t": "are packing"}, {"L": "B", "t": "is packed"}, {"L": "C", "t": "pack"}, {"L": "D", "t": "are packed"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 3, "prompt": "The new line ______ in 2024 by a German company.", "opts": [{"L": "A", "t": "was installed"}, {"L": "B", "t": "is installed"}, {"L": "C", "t": "has been installed"}, {"L": "D", "t": "installed"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 4, "prompt": "Every bottle is checked ______ a camera at the end of the line.", "opts": [{"L": "A", "t": "from"}, {"L": "B", "t": "of"}, {"L": "C", "t": "by"}, {"L": "D", "t": "with the help"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 5, "prompt": "The machine ______ before anyone opens the safety door.", "opts": [{"L": "A", "t": "must stopped"}, {"L": "B", "t": "must be stopped"}, {"L": "C", "t": "must be stop"}, {"L": "D", "t": "must been stopped"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 6, "prompt": "The operators can restart the line now: the sensor ______.", "opts": [{"L": "A", "t": "has replaced"}, {"L": "B", "t": "is replacing"}, {"L": "C", "t": "has been replacing"}, {"L": "D", "t": "has been replaced"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 7, "prompt": "You can't use the filling machine at the moment. It ______.", "opts": [{"L": "A", "t": "is being cleaned"}, {"L": "B", "t": "is cleaning"}, {"L": "C", "t": "has cleaned"}, {"L": "D", "t": "is been cleaned"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 8, "prompt": "The belt broke last night. It ______ weeks ago, but nobody ordered the part.", "opts": [{"L": "A", "t": "should be changed"}, {"L": "B", "t": "should have changed"}, {"L": "C", "t": "should have been changed"}, {"L": "D", "t": "should had been changed"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 9, "prompt": "Our technicians don't repair the robots themselves. We ______ by the supplier.", "opts": [{"L": "A", "t": "have them repaired"}, {"L": "B", "t": "have repaired them"}, {"L": "C", "t": "have them repair"}, {"L": "D", "t": "are repaired them"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 10, "prompt": "The new labeling machine is said ______ twice as fast as the old one.", "opts": [{"L": "A", "t": "being"}, {"L": "B", "t": "that it is"}, {"L": "C", "t": "it is"}, {"L": "D", "t": "to be"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 11, "prompt": "Each bottle is closed with a metal ______, so the juice stays fresh.", "opts": [{"L": "A", "t": "label"}, {"L": "B", "t": "belt"}, {"L": "C", "t": "cap"}, {"L": "D", "t": "shelf"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 12, "prompt": "The juice is not prepared continuously: the tank makes one 500-liter ______ every hour.", "opts": [{"L": "A", "t": "shift"}, {"L": "B", "t": "batch"}, {"L": "C", "t": "slice"}, {"L": "D", "t": "layer"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 13, "prompt": "The next machine ______ each bottle with the name of the product and the expiration date.", "opts": [{"L": "A", "t": "labels"}, {"L": "B", "t": "melts"}, {"L": "C", "t": "crushes"}, {"L": "D", "t": "stirs"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 14, "prompt": "The empty bottles go through the ______ first, where they are cleaned with hot water.", "opts": [{"L": "A", "t": "capping machine"}, {"L": "B", "t": "packing machine"}, {"L": "C", "t": "loading bay"}, {"L": "D", "t": "bottle washer"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 15, "prompt": "The other machines are always waiting for this one. It is the ______ of the line.", "opts": [{"L": "A", "t": "backup"}, {"L": "B", "t": "bottleneck"}, {"L": "C", "t": "benchmark"}, {"L": "D", "t": "framework"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 16, "prompt": "Two percent of the bottles are broken or badly closed, so they become ______.", "opts": [{"L": "A", "t": "stock"}, {"L": "B", "t": "supply"}, {"L": "C", "t": "scrap"}, {"L": "D", "t": "spare parts"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 17, "prompt": "The bottles travel from one machine to the next on a ______.", "opts": [{"L": "A", "t": "conveyor"}, {"L": "B", "t": "container"}, {"L": "C", "t": "controller"}, {"L": "D", "t": "compressor"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 18, "prompt": "With a second filling machine, the factory increased its daily ______ to 9,600 bottles.", "opts": [{"L": "A", "t": "outcome"}, {"L": "B", "t": "output"}, {"L": "C", "t": "income"}, {"L": "D", "t": "outlet"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 19, "prompt": "Preventive maintenance reduces ______, the time when the line cannot produce.", "opts": [{"L": "A", "t": "lead time"}, {"L": "B", "t": "overtime"}, {"L": "C", "t": "part time"}, {"L": "D", "t": "downtime"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 20, "prompt": "The paper sometimes ______ in the labeling machine, and the operator has to pull it out.", "opts": [{"L": "A", "t": "flows"}, {"L": "B", "t": "fits"}, {"L": "C", "t": "jams"}, {"L": "D", "t": "slides"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 21, "prompt": "We ______ this software since January, and it still works well.", "opts": [{"L": "A", "t": "have used"}, {"L": "B", "t": "use"}, {"L": "C", "t": "used"}, {"L": "D", "t": "are using"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Past simple ou present perfect"}, {"n": 22, "prompt": "If we ______ a third filling machine, the packing machine would become the new problem.", "opts": [{"L": "A", "t": "would add"}, {"L": "B", "t": "added"}, {"L": "C", "t": "add"}, {"L": "D", "t": "will add"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Conditionnel"}, {"n": 23, "prompt": "______ the robot is expensive, it will pay for itself in two years.", "opts": [{"L": "A", "t": "Despite"}, {"L": "B", "t": "However"}, {"L": "C", "t": "Because of"}, {"L": "D", "t": "Although"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Connecteurs"}, {"n": 24, "prompt": "The project manager is responsible for ______ the data to the client.", "opts": [{"L": "A", "t": "send"}, {"L": "B", "t": "to send"}, {"L": "C", "t": "sending"}, {"L": "D", "t": "sent"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Prépositions"}, {"n": 25, "prompt": "The main advantage of this sensor is its ______.", "opts": [{"L": "A", "t": "reliability"}, {"L": "B", "t": "reliable"}, {"L": "C", "t": "reliably"}, {"L": "D", "t": "rely"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Forme du mot"}, {"n": 26, "prompt": "Production stopped for three hours ______ a power failure.", "opts": [{"L": "A", "t": "because"}, {"L": "B", "t": "due to"}, {"L": "C", "t": "since"}, {"L": "D", "t": "so that"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Connecteurs"}, {"n": 27, "prompt": "If the team ______ the vibration data, they would have seen the problem earlier.", "opts": [{"L": "A", "t": "checked"}, {"L": "B", "t": "would have checked"}, {"L": "C", "t": "has checked"}, {"L": "D", "t": "had checked"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Conditionnel"}, {"n": 28, "prompt": "Not only ______ energy, but it also improves quality.", "opts": [{"L": "A", "t": "the system saves"}, {"L": "B", "t": "does the system save"}, {"L": "C", "t": "saves the system"}, {"L": "D", "t": "the system does save"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Structures avancées"}, {"n": 29, "prompt": "The auditor recommended that every access ______ recorded.", "opts": [{"L": "A", "t": "be"}, {"L": "B", "t": "is being"}, {"L": "C", "t": "was been"}, {"L": "D", "t": "to be"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Structures avancées"}, {"n": 30, "prompt": "______ the test results, the engineers decided to change the design.", "opts": [{"L": "A", "t": "Have analyzed"}, {"L": "B", "t": "Being analyzed"}, {"L": "C", "t": "Having analyzed"}, {"L": "D", "t": "Having been analyzed"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Structures avancées"}];
+var T = [];   // phrases à traduire (texte tapé par l'élève, corrigé par le professeur) ; [] = QCM seul
+var T_LABEL = "Translate into English";
+var TEST_NAME = "QCM — Positionnement · ENI · 2026.12.23", CLASS_NAME = "ENI", TEACHER = "Thomas.sean.murphy@gmail.com", MAIL_SUBJECT = "QCM Anglais ENI — {name}";
+var FIXED_NAME = "", SHORT_PREFIX = "QCM1-ENI-20261223";
+var API = "https://qcm-api.thomas-sean-murphy.workers.dev", QCM_ID = "QCM1-ENI-20261223";   // API vide = ancien circuit (correction dans la page + code par email)
+var STORE = "qcm_eni_20261223" + (FIXED_NAME ? "_" + FIXED_NAME.replace(/[^A-Za-z0-9]+/g, "_") : "");
 var LAST = null;
-var BUILD = "2026-12-16T07:42:03";   // horodatage de qcm.py html ; comparé à current.json pour remplacer une page en cache
+var BUILD = "2026-12-23T08:22:15";   // horodatage de qcm.py html ; comparé à current.json pour remplacer une page en cache
 var TEXT_AS_IMAGE = true;
 var TXT_FONT = "17px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif", TXT_LH = 25;
 
@@ -147,7 +150,18 @@ function build(){
     }
     h += '</div>';
   }
+  if (T.length) {
+    h += '<div class="part">' + esc(T_LABEL) + '<small>' + T.length + ' phrases</small></div>';
+    for (var ti = 1; ti <= T.length; ti++) {
+      var tStem = TEXT_AS_IMAGE ? '<canvas class="txt" data-q="' + ti + '" data-k="t"></canvas>' : esc(T[ti - 1]);
+      h += '<div class="q notranslate" translate="no" id="tq' + ti + '"><p class="stem"><b>' + (Q.length + ti) + '</b>' + tStem + '</p>'
+         + '<input type="text" class="tr" id="tr' + ti + '" placeholder="Your translation in English" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="200"></div>';
+    }
+  }
   document.getElementById("quiz").innerHTML = h;
+  for (var tj = 1; tj <= T.length; tj++) { var tin = document.getElementById("tr" + tj); if (st["t" + tj]) tin.value = st["t" + tj];
+    tin.addEventListener("input", function(){ var s9 = load(); s9["t" + this.id.slice(2)] = this.value; save(s9); this.closest(".q").classList.remove("missing"); });
+    tin.addEventListener("paste", function(e){ e.preventDefault(); }); tin.addEventListener("drop", function(e){ e.preventDefault(); }); }
   if (TEXT_AS_IMAGE) { document.body.classList.add("img"); paintAll(); }
   if (st.__name) document.getElementById("stuName").value = st.__name;
   document.getElementById("mailShow").textContent = TEACHER;
@@ -165,7 +179,7 @@ function build(){
 }
 
 // --- Texte dessiné dans des canvas (TEXT_AS_IMAGE) : rien à traduire ni à copier dans la page.
-function textFor(n, k){ var q = Q[n - 1]; if (k === "s") return q.prompt.replace("______", "________"); for (var i = 0; i < q.opts.length; i++) if (q.opts[i].L === k) return q.opts[i].t; return ""; }
+function textFor(n, k){ if (k === "t") return T[n - 1]; var q = Q[n - 1]; if (k === "s") return q.prompt.replace("______", "________"); for (var i = 0; i < q.opts.length; i++) if (q.opts[i].L === k) return q.opts[i].t; return ""; }
 function paint(cv, bold){
   var text = textFor(+cv.getAttribute("data-q"), cv.getAttribute("data-k"));
   var w = Math.floor(cv.getBoundingClientRect().width); if (w < 40) w = 40;
@@ -182,7 +196,8 @@ function paint(cv, bold){
 }
 function paintQ(n){ var box = document.getElementById("q" + n); if (!box) return; var cs = box.querySelectorAll("canvas.txt");
   for (var i = 0; i < cs.length; i++) { var lab = cs[i].closest(".opt"); paint(cs[i], !!(lab && lab.classList.contains("sel"))); } }
-function paintAll(){ for (var i = 1; i <= Q.length; i++) paintQ(i); }
+function paintAll(){ for (var i = 1; i <= Q.length; i++) paintQ(i);
+  for (var j = 1; j <= T.length; j++) { var cv = document.querySelector("#tq" + j + " canvas.txt"); if (cv) paint(cv, false); } }
 var _rsz = null;
 window.addEventListener("resize", function(){ if (!TEXT_AS_IMAGE) return; clearTimeout(_rsz); _rsz = setTimeout(function(){
   var cv = document.querySelector("canvas.txt"); if (cv && Math.floor(cv.getBoundingClientRect().width) !== +cv.getAttribute("data-w")) paintAll(); }, 150); });
@@ -261,6 +276,11 @@ function submit(){
   if (name.length < 3) { warn.textContent = "Écrivez d'abord votre nom et prénom en haut de la page."; document.getElementById("stuName").focus(); window.scrollTo({top:0, behavior:"smooth"}); return; }
   var missing = [];
   for (var i = 1; i <= Q.length; i++) { var box = document.getElementById("q" + i); box.classList.remove("missing"); if (!document.querySelector('input[name="q' + i + '"]:checked')) missing.push(i); }
+  var emptyT = [];
+  for (var et = 1; et <= T.length; et++) { var tb = document.getElementById("tq" + et); tb.classList.remove("missing"); if (!textsNow()[et - 1]) { emptyT.push(Q.length + et); if (!LAST) tb.classList.add("missing"); } }
+  if (emptyT.length && !missing.length && !LAST) {
+    if (!confirm(emptyT.length + " traduction(s) vide(s) (" + emptyT.join(", ") + "). Terminer quand même ? Une traduction vide compte 0.")) { document.getElementById("tq" + (emptyT[0] - Q.length)).scrollIntoView({behavior:"smooth", block:"center"}); return; }
+  }
   if (missing.length && !LAST) {
     for (var m = 0; m < missing.length; m++) document.getElementById("q" + missing[m]).classList.add("missing");
     if (!confirm(missing.length + " question(s) sans réponse (" + missing.join(", ") + "). Terminer quand même ? Une question vide compte 0.")) { document.getElementById("q" + missing[0]).scrollIntoView({behavior:"smooth", block:"center"}); return; }
@@ -276,9 +296,10 @@ function submit(){
   if (API) serverSubmit(name, letters, shortCode); else localSubmit(name, letters, shortCode);
 }
 
+function textsNow(){ var a = []; for (var i = 1; i <= T.length; i++) { var el = document.getElementById("tr" + i); a.push(el ? (el.value || "").replace(/\s+/g, " ").trim().slice(0, 200) : ""); } return a; }
 function mailHrefFor(name, shortCode, out20){
   var subject = MAIL_SUBJECT.replace("{name}", name);
-  var body = "Bonjour,\n\n" + (out20 == null ? "" : "Voici mon résultat : " + String(out20).replace(".", ",") + "/20.\n\n") + "Mon code : " + shortCode + "\n\n" + name;
+  var body = "Bonjour,\n\n" + (out20 == null ? "" : "Voici mon résultat : " + String(out20).replace(".", ",") + "/20.\n\n") + "Mon code : " + shortCode + (T.length ? "\n\nMes traductions :\n" + textsNow().map(function(t, i){ return (Q.length + i + 1) + ". " + t; }).join("\n") : "") + "\n\n" + name;
   return "mailto:" + TEACHER + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 }
 
@@ -286,6 +307,10 @@ function paintScore(name, out20, score, total, sc, mx){
   document.getElementById("rNote").innerHTML = (out20 == null ? "—" : String(out20).replace(".", ",")) + " <small>/ 20</small>";
   document.getElementById("rName").textContent = name + (score == null ? "" : " · " + score + " bonne(s) réponse(s) sur " + total);
   document.getElementById("rSubs").innerHTML = (sc && mx) ? subsHtml(sc, mx) : "";
+  if (T.length && score != null) {
+    document.getElementById("rNote").innerHTML = score + " <small>/ " + total + " au QCM</small>";
+    document.getElementById("rName").textContent = name + " · vos " + T.length + " traductions sont enregistrées : le professeur les corrige, la note sur 20 vient ensuite.";
+  }
 }
 
 // --- circuit serveur (qcm-api) : la clé n'est pas dans la page ---
@@ -293,7 +318,7 @@ function serverSubmit(name, letters, shortCode){
   var sb = document.getElementById("submitBtn"); sb.disabled = true; sb.textContent = "Correction en cours…";
   document.getElementById("finishNote").textContent = "Envoi au serveur de correction, patientez quelques secondes…";
   var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null, tm = setTimeout(function(){ if (ctl) ctl.abort(); }, 15000);
-  fetch(API + "/submit/" + encodeURIComponent(QCM_ID), {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({name: name, answers: letters}), signal: ctl ? ctl.signal : undefined})
+  fetch(API + "/submit/" + encodeURIComponent(QCM_ID), {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(T.length ? {name: name, answers: letters, texts: textsNow()} : {name: name, answers: letters}), signal: ctl ? ctl.signal : undefined})
     .then(function(res){ return res.json(); })
     .then(function(r){
       clearTimeout(tm); if (!r || !r.ok) throw new Error((r && r.error) || "server");

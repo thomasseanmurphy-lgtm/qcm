@@ -1,9 +1,9 @@
 {
- "title": "Quick Check 3 — Bac Pro 1ère + 2nde Logistique (17 décembre 2026)",
- "desc": "Écrivez votre nom et prénom, répondez aux 20 questions, puis appuyez sur Terminer.",
- "classe": "BAC 1ère",
+ "title": "QCM Positionnement — ENI (23 décembre 2026)",
+ "desc": "Test de positionnement. Écrivez votre nom et prénom, répondez aux 30 questions, puis appuyez sur Terminer.",
+ "classe": "ENI",
  "slot": 1,
- "updated": "16/12/2026 08:44",
- "build": "2026-12-16T07:42:03",
- "source": "/Users/thomasmurphy/Documents/COURS/2.AFTRAL/1.GROUPE/2026-2027/BAC 1ère/Evaluation/2026.12.17 Quick Check 3/QuickCheck3_BAC1ERE.html"
+ "updated": "23/12/2026 08:29",
+ "build": "2026-12-23T08:22:15",
+ "source": "/Users/thomasmurphy/Documents/COURS/3.UIMM/1. GROUPES/2026-2027/ENI/Evaluation/2026.12.23 QCM Positionnement B1-C1/QCM_Positionnement_ENI.html"
 }
