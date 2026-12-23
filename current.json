@@ -1,9 +1,9 @@
 {
- "title": "QCM Positionnement — ENI (23 décembre 2026)",
- "desc": "Test de positionnement. Écrivez votre nom et prénom, répondez aux 30 questions, puis appuyez sur Terminer.",
+ "title": "Questionnaire de satisfaction — ENI (23 décembre 2026)",
+ "desc": "Questionnaire anonyme.",
  "classe": "ENI",
  "slot": 1,
- "updated": "23/12/2026 08:29",
- "build": "2026-12-23T08:22:15",
- "source": "/Users/thomasmurphy/Documents/COURS/3.UIMM/1. GROUPES/2026-2027/ENI/Evaluation/2026.12.23 QCM Positionnement B1-C1/QCM_Positionnement_ENI.html"
+ "updated": "23/12/2026 11:59",
+ "build": "2026-12-23T11:59:49",
+ "source": "/Users/thomasmurphy/Documents/COURS/3.UIMM/1. GROUPES/2026-2027/ENI/2026.12.23 3h30/Questionnaire de satisfaction - ENI.html"
 }

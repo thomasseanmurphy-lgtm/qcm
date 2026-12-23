@@ -1,430 +1,120 @@
 <!DOCTYPE html>
-<html lang="fr" translate="no" class="notranslate">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="format-detection" content="telephone=no">
-<link rel="icon" href="data:,">
-<meta name="google" content="notranslate">
 <meta name="robots" content="noindex, nofollow">
-<title>QCM — Positionnement</title>
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Questionnaire de satisfaction — ENI</title>
 <style>
-  :root { --ink:#2a2a2a; --muted:#6b6357; --hair:#e2ddd3; --parch:#f5f0e8; --gold:#a8854a; --green:#4a6b4a; --red:#9a3b3b; --bg:#faf8f4; }
-  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  :root { --ink:#2a2a2a; --muted:#6b6357; --hair:#e2ddd3; --parch:#f5f0e8; --gold:#8a6a34; --green:#4a6b4a; --red:#9a3b3b; --bg:#faf8f4; }
+  * { box-sizing:border-box; }
   html { -webkit-text-size-adjust:100%; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size:17px; line-height:1.45; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size:17px; line-height:1.45; }
   .wrap { max-width:720px; margin:0 auto; padding:18px 16px 60px; }
   header { border-bottom:2px solid var(--ink); padding-bottom:12px; margin-bottom:16px; }
   .eyebrow { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700; }
-  h1 { font-family:Georgia, "Times New Roman", serif; font-size:26px; margin:6px 0 4px; line-height:1.2; }
-  .sub { color:var(--muted); font-size:14px; margin:0; }
-  .card { background:#fff; border:1px solid var(--hair); border-radius:12px; padding:14px 16px; margin:14px 0; }
-  label.field { display:block; font-size:13px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px; }
-  input[type=text] { width:100%; font-size:18px; padding:12px; border:1px solid #c9c2b6; border-radius:8px; background:#fff; color:var(--ink); }
-  input[type=text]:focus { outline:2px solid var(--gold); border-color:var(--gold); }
-  .consigne { border-left:4px solid var(--ink); background:var(--parch); padding:10px 12px; font-size:15px; border-radius:0 8px 8px 0; }
-  .part { font-family:Georgia, serif; font-size:20px; margin:26px 0 4px; padding-top:10px; border-top:1px solid var(--hair); }
-  .part small { font-family:-apple-system, Helvetica, Arial, sans-serif; font-size:13px; color:var(--muted); font-weight:400; margin-left:8px; }
-  .q { background:#fff; border:1px solid var(--hair); border-radius:12px; padding:12px 14px; margin:10px 0; }
-  .q.missing { border-color:var(--red); box-shadow:0 0 0 2px rgba(154,59,59,.15); }
-  .q .stem { margin:0 0 8px; font-size:17px; }
-  .q .stem b { font-family:Georgia, serif; color:var(--muted); margin-right:8px; }
-  .img .q .stem { display:flex; align-items:flex-start; }
-  .img .q .stem b { flex:none; line-height:25px; }
-  .q input.tr { margin-top:10px; font-size:17px; }
-  canvas.txt { display:block; flex:1 1 auto; width:100%; min-width:0; }
-  .opt { display:flex; align-items:center; gap:12px; padding:10px 8px; border-radius:8px; cursor:pointer; font-size:17px; border:1px solid transparent; }
-  .opt:active { background:var(--parch); }
-  .opt input { width:22px; height:22px; margin:0; flex:none; accent-color:var(--ink); }
-  .opt.sel { background:var(--parch); border-color:#d8d0c0; }
-  .opt.sel span { font-weight:600; }
-  .opt canvas.txt { pointer-events:none; }
-  .actions { position:sticky; bottom:0; background:rgba(250,248,244,.96); padding:12px 0; border-top:1px solid var(--hair); margin-top:20px; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
-  .btn { display:inline-block; width:100%; font-size:18px; font-weight:700; padding:14px 18px; border-radius:10px; border:0; cursor:pointer; text-align:center; text-decoration:none; -webkit-appearance:none; appearance:none; }
-  .btn-main { background:var(--ink); color:#fff; }
-  .btn-main:disabled { background:#b9b3a8; }
-  .btn-mail { background:var(--green); color:#fff; margin-top:8px; }
-  .btn-sec { background:#fff; color:var(--ink); border:1px solid #c9c2b6; margin-top:8px; }
-  .progress { font-size:14px; color:var(--muted); text-align:center; margin-bottom:8px; }
-  #result { display:none; }
-  #result.show { display:block; }
-  .status { color:var(--green); font-weight:700; font-size:17px; margin:6px 0 2px; }
-  .score { font-family:Georgia, serif; font-size:40px; line-height:1; margin:6px 0 2px; }
-  .score small { font-size:18px; color:var(--muted); }
-  .subs { display:flex; gap:10px; flex-wrap:wrap; font-size:14px; color:var(--muted); }
-  .subs span { background:var(--parch); border-radius:8px; padding:6px 10px; }
-  .subs b { color:var(--ink); }
-  textarea { width:100%; min-height:90px; font-family:Menlo, Courier, monospace; font-size:12px; padding:10px; border:1px solid #c9c2b6; border-radius:8px; color:var(--muted); word-break:break-all; }
-  .note { font-size:14px; color:var(--muted); margin:10px 0 0; }
-  .warn { color:var(--red); font-weight:600; font-size:15px; margin-top:8px; }
-  .done .q input { pointer-events:none; }
-  footer { text-align:center; color:var(--muted); font-size:12px; margin-top:30px; }
+  h1 { font-family:Georgia, "Times New Roman", serif; font-size:28px; margin:6px 0 0; line-height:1.2; }
+  .consigne { border-left:4px solid var(--ink); background:var(--parch); padding:10px 14px; font-size:15px; border-radius:0 8px 8px 0; }
+  .consigne p { margin:4px 0; }
+  fieldset, .q { background:#fff; border:1px solid var(--hair); border-radius:12px; padding:14px 16px; margin:14px 0; min-width:0; }
+  legend { float:left; width:100%; padding:0; margin:0 0 10px; }
+  legend + * { clear:both; }
+  legend, .q label { font-size:17px; font-weight:600; }
+  fieldset.missing { border-color:var(--red); box-shadow:0 0 0 2px rgba(154,59,59,.15); }
+  .opts { display:grid; gap:6px; }
+  .opt { display:flex; align-items:center; gap:12px; padding:9px 10px; border-radius:8px; border:1px solid var(--hair); cursor:pointer; font-size:16px; }
+  .opt input { width:20px; height:20px; margin:0; flex:none; accent-color:var(--ink); }
+  .opt:has(input:checked) { background:var(--parch); border-color:var(--ink); }
+  .opt:focus-within, textarea:focus { outline:2px solid var(--gold); }
+  @media (min-width:640px) {
+    .opts { grid-auto-flow:column; grid-auto-columns:1fr; }
+    .opt { flex-direction:column; justify-content:flex-start; gap:6px; text-align:center; font-size:14px; line-height:1.25; }
+  }
+  textarea { width:100%; min-height:100px; margin-top:8px; font:inherit; padding:10px; border:1px solid #c9c2b6; border-radius:8px; color:var(--ink); }
+  .note { font-size:14px; color:var(--muted); margin:4px 0 0; }
+  .btn { width:100%; font:inherit; font-size:18px; font-weight:700; padding:14px 18px; border-radius:10px; border:0; cursor:pointer; background:var(--ink); color:#fff; }
+  .btn:disabled { background:#8d877c; cursor:default; }
+  #msg { color:var(--red); font-weight:600; font-size:15px; min-height:22px; margin:8px 0; }
+  #merci h2 { font-family:Georgia, serif; color:var(--green); margin:0 0 6px; }
+  [hidden] { display:none !important; }
 </style>
 </head>
-<body class="notranslate" translate="no">
+<body>
 <div class="wrap">
   <header>
     <div class="eyebrow">UIMM Dijon · Anglais · ENI · 23 décembre 2026</div>
-    <h1>QCM — Positionnement</h1>
-    <p class="sub">Voix passive, vocabulaire d&#x27;une ligne de production, connecteurs, forme des mots et structures plus avancées. Ce test sert à construire le cours, pas à sanctionner. 30 questions · note /20 · coefficient 0,1 · environ 30 min.</p>
+    <h1>Questionnaire de satisfaction</h1>
   </header>
-
-  <div class="card">
-    <label class="field" for="stuName">Nom et prénom</label>
-    <input type="text" id="stuName" placeholder="NOM Prénom" autocomplete="name" autocapitalize="words">
-    <div class="note" id="nameNote"></div>
-  </div>
-
-  <div class="consigne"><b>Consigne.</b> Une seule réponse par question. Répondez seul, sans traducteur : ce test sert à adapter le cours à votre niveau. Une réponse au hasard vaut mieux qu&#x27;une question vide.</div>
-
-  <div id="quiz"></div>
-
-  <div class="actions">
-    <div class="progress" id="prog">0 / 30 réponses</div>
-    <div class="note" id="progNote" style="text-align:center;margin-top:0">Le bouton « Terminer » apparaîtra quand toutes les questions auront une réponse.</div>
-    <div id="finish" hidden>
-      <button class="btn btn-main" id="submitBtn" data-act="submit">Terminer et envoyer mon résultat</button>
-      <div class="note" style="text-align:center;margin-top:6px" id="finishNote">Votre application Mail s'ouvrira avec le résultat déjà écrit : il ne restera qu'à appuyer sur Envoyer.</div>
+  <form id="f" novalidate>
+    <div class="consigne">
+      <p><b>Questionnaire anonyme.</b> Votre nom, votre adresse email et l'heure de votre réponse ne sont pas enregistrés.</p>
+      <p>Choisissez une seule réponse par question. Les questions 9 et 10 sont facultatives.</p>
     </div>
-    <div class="warn" id="warnMsg"></div>
-  </div>
-
-  <div class="card" id="result">
-    <div class="eyebrow">Résultat</div>
-    <div class="status" id="rStatus"></div>
-    <div class="score" id="rNote">— <small>/ 20</small></div>
-    <div id="rName" class="note"></div>
-    <div class="subs" id="rSubs"></div>
-    <p class="note">La correction détaillée vous sera envoyée dans votre bilan individuel.</p>
-    <p class="note" id="sendNote"><b>Votre application Mail devrait s'être ouverte avec votre code : appuyez sur Envoyer.</b> Si rien ne s'est ouvert, utilisez le bouton vert ci-dessous, ou copiez le code et collez-le dans un email à <span id="mailShow"></span>. <b>Tant que l'email n'est pas envoyé, votre résultat n'est pas transmis.</b></p>
-    <div id="mailZone">
-    <a class="btn btn-mail" id="mailBtn" href="#" data-act="mail">Envoyer mon résultat par email</a>
-    <div class="note" style="margin-top:12px"><b>Votre code</b> (à copier si le bouton ne marche pas) :</div>
-    <textarea id="shortCode" readonly style="min-height:56px;font-size:14px;color:#2a2a2a"></textarea>
-    <button class="btn btn-sec" id="copyBtn" data-act="copy">Copier mon code</button>
-    <div id="exportZone">
-    <div class="note" style="margin-top:14px">Code détaillé (facultatif, pour le bilan) :</div>
-    <textarea id="exportCode" readonly></textarea>
-    </div>
-    </div>
-    <div class="note" style="margin-top:16px" id="resetNote">Terminé par erreur, ou envie de refaire le QCM ? Le bouton ci-dessous efface vos réponses sur cet appareil et repart de zéro (seul votre dernier envoi compte).</div>
-    <button class="btn btn-sec" id="resetBtn" data-act="reset">Recommencer le QCM</button>
-  </div>
-
-  <footer>UIMM Dijon · QCM — Positionnement · ENI · 2026.12.23 · Thomas Murphy</footer>
+    <div id="choix"></div>
+    <div class="q"><label for="q9">9. Qu'est-ce qui vous a été le plus utile aujourd'hui ?</label>
+      <textarea id="q9" maxlength="1500" autocomplete="off"></textarea></div>
+    <div class="q"><label for="q10">10. Qu'aimeriez-vous changer ou ajouter pour les prochaines séances ?</label>
+      <textarea id="q10" maxlength="1500" autocomplete="off"></textarea>
+      <p class="note">Pour rester anonyme, n'écrivez rien qui permette de vous identifier.</p></div>
+    <div id="msg" role="alert"></div>
+    <button class="btn" id="go" type="submit">Envoyer mes réponses</button>
+  </form>
+  <div class="q" id="merci" tabindex="-1" hidden><h2>Merci !</h2><p>Vos réponses ont bien été envoyées. Vous pouvez fermer cette page.</p></div>
 </div>
-
 <script>
-var Q = [{"n": 1, "prompt": "In the first step, each bottle ______ with clean water.", "opts": [{"L": "A", "t": "washes"}, {"L": "B", "t": "is washed"}, {"L": "C", "t": "is washing"}, {"L": "D", "t": "are washed"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 2, "prompt": "The finished bottles ______ in boxes before they leave the factory.", "opts": [{"L": "A", "t": "are packing"}, {"L": "B", "t": "is packed"}, {"L": "C", "t": "pack"}, {"L": "D", "t": "are packed"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 3, "prompt": "The new line ______ in 2024 by a German company.", "opts": [{"L": "A", "t": "was installed"}, {"L": "B", "t": "is installed"}, {"L": "C", "t": "has been installed"}, {"L": "D", "t": "installed"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 4, "prompt": "Every bottle is checked ______ a camera at the end of the line.", "opts": [{"L": "A", "t": "from"}, {"L": "B", "t": "of"}, {"L": "C", "t": "by"}, {"L": "D", "t": "with the help"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 5, "prompt": "The machine ______ before anyone opens the safety door.", "opts": [{"L": "A", "t": "must stopped"}, {"L": "B", "t": "must be stopped"}, {"L": "C", "t": "must be stop"}, {"L": "D", "t": "must been stopped"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 6, "prompt": "The operators can restart the line now: the sensor ______.", "opts": [{"L": "A", "t": "has replaced"}, {"L": "B", "t": "is replacing"}, {"L": "C", "t": "has been replacing"}, {"L": "D", "t": "has been replaced"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 7, "prompt": "You can't use the filling machine at the moment. It ______.", "opts": [{"L": "A", "t": "is being cleaned"}, {"L": "B", "t": "is cleaning"}, {"L": "C", "t": "has cleaned"}, {"L": "D", "t": "is been cleaned"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 8, "prompt": "The belt broke last night. It ______ weeks ago, but nobody ordered the part.", "opts": [{"L": "A", "t": "should be changed"}, {"L": "B", "t": "should have changed"}, {"L": "C", "t": "should have been changed"}, {"L": "D", "t": "should had been changed"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 9, "prompt": "Our technicians don't repair the robots themselves. We ______ by the supplier.", "opts": [{"L": "A", "t": "have them repaired"}, {"L": "B", "t": "have repaired them"}, {"L": "C", "t": "have them repair"}, {"L": "D", "t": "are repaired them"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 10, "prompt": "The new labeling machine is said ______ twice as fast as the old one.", "opts": [{"L": "A", "t": "being"}, {"L": "B", "t": "that it is"}, {"L": "C", "t": "it is"}, {"L": "D", "t": "to be"}], "part": "A · Voix passive", "partLabel": "Partie A — Describing a process", "theme": "Passif"}, {"n": 11, "prompt": "Each bottle is closed with a metal ______, so the juice stays fresh.", "opts": [{"L": "A", "t": "label"}, {"L": "B", "t": "belt"}, {"L": "C", "t": "cap"}, {"L": "D", "t": "shelf"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 12, "prompt": "The juice is not prepared continuously: the tank makes one 500-liter ______ every hour.", "opts": [{"L": "A", "t": "shift"}, {"L": "B", "t": "batch"}, {"L": "C", "t": "slice"}, {"L": "D", "t": "layer"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 13, "prompt": "The next machine ______ each bottle with the name of the product and the expiration date.", "opts": [{"L": "A", "t": "labels"}, {"L": "B", "t": "melts"}, {"L": "C", "t": "crushes"}, {"L": "D", "t": "stirs"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 14, "prompt": "The empty bottles go through the ______ first, where they are cleaned with hot water.", "opts": [{"L": "A", "t": "capping machine"}, {"L": "B", "t": "packing machine"}, {"L": "C", "t": "loading bay"}, {"L": "D", "t": "bottle washer"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 15, "prompt": "The other machines are always waiting for this one. It is the ______ of the line.", "opts": [{"L": "A", "t": "backup"}, {"L": "B", "t": "bottleneck"}, {"L": "C", "t": "benchmark"}, {"L": "D", "t": "framework"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 16, "prompt": "Two percent of the bottles are broken or badly closed, so they become ______.", "opts": [{"L": "A", "t": "stock"}, {"L": "B", "t": "supply"}, {"L": "C", "t": "scrap"}, {"L": "D", "t": "spare parts"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 17, "prompt": "The bottles travel from one machine to the next on a ______.", "opts": [{"L": "A", "t": "conveyor"}, {"L": "B", "t": "container"}, {"L": "C", "t": "controller"}, {"L": "D", "t": "compressor"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 18, "prompt": "With a second filling machine, the factory increased its daily ______ to 9,600 bottles.", "opts": [{"L": "A", "t": "outcome"}, {"L": "B", "t": "output"}, {"L": "C", "t": "income"}, {"L": "D", "t": "outlet"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 19, "prompt": "Preventive maintenance reduces ______, the time when the line cannot produce.", "opts": [{"L": "A", "t": "lead time"}, {"L": "B", "t": "overtime"}, {"L": "C", "t": "part time"}, {"L": "D", "t": "downtime"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 20, "prompt": "The paper sometimes ______ in the labeling machine, and the operator has to pull it out.", "opts": [{"L": "A", "t": "flows"}, {"L": "B", "t": "fits"}, {"L": "C", "t": "jams"}, {"L": "D", "t": "slides"}], "part": "B · Vocabulaire", "partLabel": "Partie B — On the production line", "theme": "Vocabulaire"}, {"n": 21, "prompt": "We ______ this software since January, and it still works well.", "opts": [{"L": "A", "t": "have used"}, {"L": "B", "t": "use"}, {"L": "C", "t": "used"}, {"L": "D", "t": "are using"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Past simple ou present perfect"}, {"n": 22, "prompt": "If we ______ a third filling machine, the packing machine would become the new problem.", "opts": [{"L": "A", "t": "would add"}, {"L": "B", "t": "added"}, {"L": "C", "t": "add"}, {"L": "D", "t": "will add"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Conditionnel"}, {"n": 23, "prompt": "______ the robot is expensive, it will pay for itself in two years.", "opts": [{"L": "A", "t": "Despite"}, {"L": "B", "t": "However"}, {"L": "C", "t": "Because of"}, {"L": "D", "t": "Although"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Connecteurs"}, {"n": 24, "prompt": "The project manager is responsible for ______ the data to the client.", "opts": [{"L": "A", "t": "send"}, {"L": "B", "t": "to send"}, {"L": "C", "t": "sending"}, {"L": "D", "t": "sent"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Prépositions"}, {"n": 25, "prompt": "The main advantage of this sensor is its ______.", "opts": [{"L": "A", "t": "reliability"}, {"L": "B", "t": "reliable"}, {"L": "C", "t": "reliably"}, {"L": "D", "t": "rely"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Forme du mot"}, {"n": 26, "prompt": "Production stopped for three hours ______ a power failure.", "opts": [{"L": "A", "t": "because"}, {"L": "B", "t": "due to"}, {"L": "C", "t": "since"}, {"L": "D", "t": "so that"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Connecteurs"}, {"n": 27, "prompt": "If the team ______ the vibration data, they would have seen the problem earlier.", "opts": [{"L": "A", "t": "checked"}, {"L": "B", "t": "would have checked"}, {"L": "C", "t": "has checked"}, {"L": "D", "t": "had checked"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Conditionnel"}, {"n": 28, "prompt": "Not only ______ energy, but it also improves quality.", "opts": [{"L": "A", "t": "the system saves"}, {"L": "B", "t": "does the system save"}, {"L": "C", "t": "saves the system"}, {"L": "D", "t": "the system does save"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Structures avancées"}, {"n": 29, "prompt": "The auditor recommended that every access ______ recorded.", "opts": [{"L": "A", "t": "be"}, {"L": "B", "t": "is being"}, {"L": "C", "t": "was been"}, {"L": "D", "t": "to be"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Structures avancées"}, {"n": 30, "prompt": "______ the test results, the engineers decided to change the design.", "opts": [{"L": "A", "t": "Have analyzed"}, {"L": "B", "t": "Being analyzed"}, {"L": "C", "t": "Having analyzed"}, {"L": "D", "t": "Having been analyzed"}], "part": "C · Structures", "partLabel": "Partie C — Reports and decisions", "theme": "Structures avancées"}];
-var T = [];   // phrases à traduire (texte tapé par l'élève, corrigé par le professeur) ; [] = QCM seul
-var T_LABEL = "Translate into English";
-var TEST_NAME = "QCM — Positionnement · ENI · 2026.12.23", CLASS_NAME = "ENI", TEACHER = "Thomas.sean.murphy@gmail.com", MAIL_SUBJECT = "QCM Anglais ENI — {name}";
-var FIXED_NAME = "", SHORT_PREFIX = "QCM1-ENI-20261223";
-var API = "https://qcm-api.thomas-sean-murphy.workers.dev", QCM_ID = "QCM1-ENI-20261223";   // API vide = ancien circuit (correction dans la page + code par email)
-var STORE = "qcm_eni_20261223" + (FIXED_NAME ? "_" + FIXED_NAME.replace(/[^A-Za-z0-9]+/g, "_") : "");
-var LAST = null;
-var BUILD = "2026-12-23T08:22:15";   // horodatage de qcm.py html ; comparé à current.json pour remplacer une page en cache
-var TEXT_AS_IMAGE = true;
-var TXT_FONT = "17px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif", TXT_LH = 25;
-
-function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-function load(){ try { return JSON.parse(localStorage.getItem(STORE) || "{}"); } catch(e) { return {}; } }
-function save(st){ try { localStorage.setItem(STORE, JSON.stringify(st)); } catch(e) {} }
-function parts(){ var seen = [], out = []; for (var i = 0; i < Q.length; i++) if (seen.indexOf(Q[i].part) < 0) { seen.push(Q[i].part); out.push({tag:Q[i].part, label:Q[i].partLabel}); } return out; }
-
-function build(){
-  var st = load(), h = "", part = "";
-  for (var i = 0; i < Q.length; i++) {
-    var q = Q[i];
-    if (q.part !== part) { part = q.part; var c = 0; for (var k = 0; k < Q.length; k++) if (Q[k].part === part) c++;
-      h += '<div class="part">' + esc(q.partLabel) + '<small>' + c + ' questions</small></div>'; }
-    var opts = q.opts.slice(); shuffle(opts);
-    var stemHtml = TEXT_AS_IMAGE ? '<canvas class="txt" data-q="' + q.n + '" data-k="s"></canvas>'
-                                 : esc(q.prompt).replace("______", "<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>");
-    h += '<div class="q notranslate" translate="no" id="q' + q.n + '"><p class="stem"><b>' + (q.n < 10 ? "0" + q.n : q.n) + '</b>' + stemHtml + '</p>';
-    for (var j = 0; j < opts.length; j++) {
-      var o = opts[j], id = "q" + q.n + "_" + o.L, checked = (st["q" + q.n] === o.L) ? " checked" : "";
-      var optHtml = TEXT_AS_IMAGE ? '<canvas class="txt" data-q="' + q.n + '" data-k="' + o.L + '"></canvas>' : '<span>' + esc(o.t) + '</span>';
-      h += '<label class="opt' + (checked ? " sel" : "") + '" for="' + id + '"><input type="radio" name="q' + q.n + '" id="' + id + '" value="' + o.L + '"' + checked + '>' + optHtml + '</label>';
-    }
-    h += '</div>';
+var BUILD = "2026-12-23T11:59:49";
+var API = "https://avis-api.thomas-sean-murphy.workers.dev/avis/ENI-20261223";
+var SENT = "avis_eni_20261223_envoye";
+var S5 = ["Très satisfait(e)", "Satisfait(e)", "Neutre", "Insatisfait(e)", "Très insatisfait(e)"];
+var Q = [
+  ["Quelle est votre satisfaction globale quant à la qualité de ce cours ?", S5],
+  ["Le contenu du cours a-t-il répondu à vos attentes ?", S5],
+  ["Les explications de l'enseignant étaient-elles claires ?", S5],
+  ["Comment évaluez-vous les échanges et la participation pendant le cours ?", S5],
+  ["L'activité Juice Bottling Line vous a-t-elle été utile pour décrire un processus en anglais ?", S5],
+  ["La partie sur l'IA (discussion, architecture, démonstration) vous a-t-elle intéressé(e) ?", S5],
+  ["Le rythme du cours était :", ["Trop lent", "Adapté", "Trop rapide"]],
+  ["Le niveau d'anglais était :", ["Trop facile", "Adapté", "Trop difficile"]]
+];
+var $ = function (id) { return document.getElementById(id); };
+$("choix").innerHTML = Q.map(function (q, i) {
+  var n = "q" + (i + 1);
+  return '<fieldset id="' + n + '"><legend>' + (i + 1) + ". " + q[0] + '</legend><div class="opts">' + q[1].map(function (o, k) {
+    return '<label class="opt"><input type="radio" name="' + n + '" value="' + (k + 1) + '"><span>' + o + "</span></label>";
+  }).join("") + "</div></fieldset>";
+}).join("");
+function merci() { $("f").hidden = true; $("merci").hidden = false; window.scrollTo(0, 0); $("merci").focus(); }
+try { if (localStorage.getItem(SENT)) merci(); } catch (e) {}
+$("f").addEventListener("change", function (e) { var s = e.target.closest("fieldset"); if (s) s.classList.remove("missing"); if (!document.querySelector("fieldset.missing")) $("msg").textContent = ""; });
+$("f").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var body = {}, miss = [];
+  Q.forEach(function (_, i) {
+    var n = "q" + (i + 1), c = document.querySelector('input[name="' + n + '"]:checked');
+    $(n).classList.toggle("missing", !c);
+    if (c) body[n] = Number(c.value); else miss.push(i + 1);
+  });
+  if (miss.length) {
+    $("msg").textContent = (miss.length > 1 ? "Il manque une réponse aux questions " : "Il manque une réponse à la question ") + miss.join(", ") + ".";
+    $("q" + miss[0]).scrollIntoView({ block: "center" }); return;
   }
-  if (T.length) {
-    h += '<div class="part">' + esc(T_LABEL) + '<small>' + T.length + ' phrases</small></div>';
-    for (var ti = 1; ti <= T.length; ti++) {
-      var tStem = TEXT_AS_IMAGE ? '<canvas class="txt" data-q="' + ti + '" data-k="t"></canvas>' : esc(T[ti - 1]);
-      h += '<div class="q notranslate" translate="no" id="tq' + ti + '"><p class="stem"><b>' + (Q.length + ti) + '</b>' + tStem + '</p>'
-         + '<input type="text" class="tr" id="tr' + ti + '" placeholder="Your translation in English" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="200"></div>';
-    }
-  }
-  document.getElementById("quiz").innerHTML = h;
-  for (var tj = 1; tj <= T.length; tj++) { var tin = document.getElementById("tr" + tj); if (st["t" + tj]) tin.value = st["t" + tj];
-    tin.addEventListener("input", function(){ var s9 = load(); s9["t" + this.id.slice(2)] = this.value; save(s9); this.closest(".q").classList.remove("missing"); });
-    tin.addEventListener("paste", function(e){ e.preventDefault(); }); tin.addEventListener("drop", function(e){ e.preventDefault(); }); }
-  if (TEXT_AS_IMAGE) { document.body.classList.add("img"); paintAll(); }
-  if (st.__name) document.getElementById("stuName").value = st.__name;
-  document.getElementById("mailShow").textContent = TEACHER;
-  if (FIXED_NAME) {
-    var inp = document.getElementById("stuName"); inp.value = FIXED_NAME; inp.readOnly = true; inp.style.background = "#f5f0e8";
-    document.getElementById("nameNote").textContent = "Votre nom est déjà inscrit.";
-  }
-  if (API) {
-    document.getElementById("finishNote").textContent = "Votre résultat sera corrigé et enregistré automatiquement : rien à envoyer.";
-    document.getElementById("resetNote").textContent = "Terminé par erreur ? Le bouton ci-dessous efface vos réponses sur cet appareil. Attention : seul votre PREMIER envoi est enregistré, sauf accord du professeur.";
-    document.getElementById("exportZone").hidden = true;
-  }
-  progress();
-  if (st.__done) restoreDone(st.__done);
-}
-
-// --- Texte dessiné dans des canvas (TEXT_AS_IMAGE) : rien à traduire ni à copier dans la page.
-function textFor(n, k){ if (k === "t") return T[n - 1]; var q = Q[n - 1]; if (k === "s") return q.prompt.replace("______", "________"); for (var i = 0; i < q.opts.length; i++) if (q.opts[i].L === k) return q.opts[i].t; return ""; }
-function paint(cv, bold){
-  var text = textFor(+cv.getAttribute("data-q"), cv.getAttribute("data-k"));
-  var w = Math.floor(cv.getBoundingClientRect().width); if (w < 40) w = 40;
-  var dpr = window.devicePixelRatio || 1, ctx = cv.getContext("2d"), font = (bold ? "600 " : "") + TXT_FONT;
-  ctx.font = font;
-  var words = text.split(" "), lines = [], cur = "";
-  for (var i = 0; i < words.length; i++) { var t = cur ? cur + " " + words[i] : words[i]; if (ctx.measureText(t).width > w && cur) { lines.push(cur); cur = words[i]; } else cur = t; }
-  lines.push(cur);
-  var H = lines.length * TXT_LH;
-  cv.width = Math.round(w * dpr); cv.height = Math.round(H * dpr); cv.style.width = w + "px"; cv.style.height = H + "px";
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.font = font; ctx.fillStyle = "#2a2a2a"; ctx.textBaseline = "middle";
-  for (var j = 0; j < lines.length; j++) ctx.fillText(lines[j], 0, j * TXT_LH + TXT_LH / 2);
-  cv.setAttribute("data-w", w);
-}
-function paintQ(n){ var box = document.getElementById("q" + n); if (!box) return; var cs = box.querySelectorAll("canvas.txt");
-  for (var i = 0; i < cs.length; i++) { var lab = cs[i].closest(".opt"); paint(cs[i], !!(lab && lab.classList.contains("sel"))); } }
-function paintAll(){ for (var i = 1; i <= Q.length; i++) paintQ(i);
-  for (var j = 1; j <= T.length; j++) { var cv = document.querySelector("#tq" + j + " canvas.txt"); if (cv) paint(cv, false); } }
-var _rsz = null;
-window.addEventListener("resize", function(){ if (!TEXT_AS_IMAGE) return; clearTimeout(_rsz); _rsz = setTimeout(function(){
-  var cv = document.querySelector("canvas.txt"); if (cv && Math.floor(cv.getBoundingClientRect().width) !== +cv.getAttribute("data-w")) paintAll(); }, 150); });
-
-// --- Auto-rafraîchissement (14/10/2026) : GitHub Pages est mis en cache 10 min par le navigateur ; si current.json annonce
-// une version plus récente que celle-ci, on recharge une fois (fetch cache:"reload" puis reload). Les réponses sont dans localStorage.
-(function(){
-  if (!/^https?:/.test(location.protocol) || !BUILD) return;
-  var base = location.pathname.replace(/[^\/]*$/, "");
-  fetch(base + "current.json?t=" + Date.now(), {cache: "no-store"}).then(function(r){ return r.json(); }).then(function(c){
-    if (!c || !c.build || c.build <= BUILD) return;
-    var k = "qcm_reloaded_" + c.build; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e) {}
-    fetch(location.pathname, {cache: "reload"}).then(function(){ location.reload(); }, function(){ location.reload(); });
-  }).catch(function(){});
+  body.q9 = $("q9").value; body.q10 = $("q10").value;
+  $("msg").textContent = ""; $("go").disabled = true; $("go").textContent = "Envoi en cours…";
+  fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "omit", referrerPolicy: "no-referrer", body: JSON.stringify(body) })
+    .then(function (r) { return r.json(); })
+    .then(function (r) { if (!r.ok) throw new Error(r.error); try { localStorage.setItem(SENT, "1"); } catch (e) {} merci(); })
+    .catch(function () { $("msg").textContent = "L'envoi n'a pas fonctionné. Vérifiez votre connexion, puis réessayez."; $("go").disabled = false; $("go").textContent = "Envoyer mes réponses"; });
+});
+// Page en cache : se recharge si une version plus récente est publiée (même principe que les QCM).
+(function () {
+  if (!/^https:/.test(location.protocol)) return;
+  fetch("current.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (c) {
+    if (!c || !c.build || c.build <= BUILD || location.search.indexOf("v=" + encodeURIComponent(c.build)) > -1) return;
+    location.replace(location.pathname + "?v=" + encodeURIComponent(c.build));
+  }).catch(function () {});
 })();
-
-function answered(){ var n = 0; for (var i = 1; i <= Q.length; i++) if (document.querySelector('input[name="q' + i + '"]:checked')) n++; return n; }
-function progress(){
-  var n = answered(), done = (n === Q.length);
-  document.getElementById("prog").textContent = n + " / " + Q.length + " réponses";
-  document.getElementById("finish").hidden = !done;                 // le bouton Terminer n'existe qu'une fois TOUT rempli
-  document.getElementById("progNote").hidden = done;
-}
-
-document.addEventListener("change", function(e){
-  var t = e.target; if (!t || t.type !== "radio") return;
-  var box = t.closest(".q"); if (box) { box.classList.remove("missing"); var ls = box.querySelectorAll(".opt"); for (var i = 0; i < ls.length; i++) ls[i].classList.remove("sel"); t.closest(".opt").classList.add("sel"); if (TEXT_AS_IMAGE) paintQ(+t.name.slice(1)); }
-  var st = load(); st[t.name] = t.value; save(st); progress();
-}, false);
-document.getElementById("stuName").addEventListener("input", function(){ var st = load(); st.__name = this.value; save(st); });
-
-function subsHtml(sc, mx){ var P = parts(), h = ""; for (var i = 0; i < P.length; i++) h += "<span>" + esc(P[i].tag) + " <b>" + sc[P[i].tag] + "/" + mx[P[i].tag] + "</b></span>"; return h; }
-
-// --- Confettis massifs à « Terminer » (demande Thomas, 17/09/2026) : trois vagues, plusieurs foyers, ~1 000 particules.
-function bigConfetti(){
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var old = document.getElementById("confetti-canvas"); if (old) old.remove();
-  var c = document.createElement("canvas"); c.id = "confetti-canvas";
-  c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999";
-  document.body.appendChild(c);
-  var ctx = c.getContext("2d"), dpr = window.devicePixelRatio || 1, W = innerWidth, H = innerHeight;
-  c.width = W * dpr; c.height = H * dpr; ctx.scale(dpr, dpr);
-  var colors = ["#FFC9D2", "#FF6B81", "#C41E3A", "#F2C94C", "#2F5F8F", "#3DDC97", "#8E44AD", "#FFFFFF", "#0A0A0A"];
-  var P = [], life = 6500, t0 = performance.now();
-  function burst(x, y, n, spread, speed){
-    for (var i = 0; i < n; i++) {
-      var a = -Math.PI / 2 + (Math.random() - 0.5) * spread, v = speed * (0.5 + Math.random());
-      P.push({x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: 5 + Math.random() * 9, h: 3 + Math.random() * 6,
-              r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.4, col: colors[(Math.random() * colors.length) | 0], shape: i % 3, born: performance.now()});
-    }
-  }
-  burst(W / 2, H * 0.6, 420, Math.PI * 1.1, 22);                                   // explosion centrale
-  setTimeout(function(){ burst(W * 0.08, H * 0.9, 220, Math.PI * 0.7, 26); burst(W * 0.92, H * 0.9, 220, Math.PI * 0.7, 26); }, 350);  // canons latéraux
-  setTimeout(function(){ for (var k = 0; k < 6; k++) burst(W * (0.1 + 0.16 * k), -10, 40, Math.PI * 2, 3); }, 900);       // pluie du haut
-  setTimeout(function(){ burst(W / 2, H * 0.5, 300, Math.PI * 2, 18); }, 1500);                                          // deuxième explosion
-  function frame(t){
-    var k = (t - t0) / life;
-    ctx.clearRect(0, 0, W, H);
-    for (var i = 0; i < P.length; i++) {
-      var p = P[i]; p.vy += 0.32; p.vx *= 0.985; p.vy *= 0.995; p.x += p.vx; p.y += p.vy; p.r += p.vr;
-      if (p.y > H + 30) continue;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = Math.max(0, 1 - Math.max(0, k - 0.7) / 0.3);
-      ctx.fillStyle = p.col;
-      if (p.shape === 0) ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      else if (p.shape === 1) { ctx.beginPath(); ctx.arc(0, 0, p.h / 1.5, 0, Math.PI * 2); ctx.fill(); }
-      else { ctx.beginPath(); ctx.moveTo(0, -p.h); ctx.lineTo(p.w / 2, p.h / 2); ctx.lineTo(-p.w / 2, p.h / 2); ctx.closePath(); ctx.fill(); }
-      ctx.restore();
-    }
-    if (k < 1) requestAnimationFrame(frame); else c.remove();
-  }
-  requestAnimationFrame(frame);
-}
-
-function submit(){
-  var name = (document.getElementById("stuName").value || "").trim(), warn = document.getElementById("warnMsg");
-  if (name.length < 3) { warn.textContent = "Écrivez d'abord votre nom et prénom en haut de la page."; document.getElementById("stuName").focus(); window.scrollTo({top:0, behavior:"smooth"}); return; }
-  var missing = [];
-  for (var i = 1; i <= Q.length; i++) { var box = document.getElementById("q" + i); box.classList.remove("missing"); if (!document.querySelector('input[name="q' + i + '"]:checked')) missing.push(i); }
-  var emptyT = [];
-  for (var et = 1; et <= T.length; et++) { var tb = document.getElementById("tq" + et); tb.classList.remove("missing"); if (!textsNow()[et - 1]) { emptyT.push(Q.length + et); if (!LAST) tb.classList.add("missing"); } }
-  if (emptyT.length && !missing.length && !LAST) {
-    if (!confirm(emptyT.length + " traduction(s) vide(s) (" + emptyT.join(", ") + "). Terminer quand même ? Une traduction vide compte 0.")) { document.getElementById("tq" + (emptyT[0] - Q.length)).scrollIntoView({behavior:"smooth", block:"center"}); return; }
-  }
-  if (missing.length && !LAST) {
-    for (var m = 0; m < missing.length; m++) document.getElementById("q" + missing[m]).classList.add("missing");
-    if (!confirm(missing.length + " question(s) sans réponse (" + missing.join(", ") + "). Terminer quand même ? Une question vide compte 0.")) { document.getElementById("q" + missing[0]).scrollIntoView({behavior:"smooth", block:"center"}); return; }
-  }
-  warn.textContent = "";
-  // lettres d'origine (A-D, - = blanc) + code court : toujours calculés, ils servent de secours si le serveur ne répond pas
-  var letters = "", chk = 0;
-  for (var c = 0; c < Q.length; c++) { var s2 = document.querySelector('input[name="q' + Q[c].n + '"]:checked'); var L2 = s2 ? s2.value : "-"; letters += L2; chk += (c + 1) * (L2 === "-" ? 0 : (L2.charCodeAt(0) - 64)); }
-  var slugName = name.normalize ? name.normalize("NFD").replace(/[̀-ͯ]/g, "") : name;
-  slugName = slugName.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
-  var shortCode = SHORT_PREFIX + "-" + slugName + "-" + letters + "-" + ("0" + (chk % 97)).slice(-2);
-  document.getElementById("shortCode").value = shortCode;
-  if (API) serverSubmit(name, letters, shortCode); else localSubmit(name, letters, shortCode);
-}
-
-function textsNow(){ var a = []; for (var i = 1; i <= T.length; i++) { var el = document.getElementById("tr" + i); a.push(el ? (el.value || "").replace(/\s+/g, " ").trim().slice(0, 200) : ""); } return a; }
-function mailHrefFor(name, shortCode, out20){
-  var subject = MAIL_SUBJECT.replace("{name}", name);
-  var body = "Bonjour,\n\n" + (out20 == null ? "" : "Voici mon résultat : " + String(out20).replace(".", ",") + "/20.\n\n") + "Mon code : " + shortCode + (T.length ? "\n\nMes traductions :\n" + textsNow().map(function(t, i){ return (Q.length + i + 1) + ". " + t; }).join("\n") : "") + "\n\n" + name;
-  return "mailto:" + TEACHER + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-}
-
-function paintScore(name, out20, score, total, sc, mx){
-  document.getElementById("rNote").innerHTML = (out20 == null ? "—" : String(out20).replace(".", ",")) + " <small>/ 20</small>";
-  document.getElementById("rName").textContent = name + (score == null ? "" : " · " + score + " bonne(s) réponse(s) sur " + total);
-  document.getElementById("rSubs").innerHTML = (sc && mx) ? subsHtml(sc, mx) : "";
-  if (T.length && score != null) {
-    document.getElementById("rNote").innerHTML = score + " <small>/ " + total + " au QCM</small>";
-    document.getElementById("rName").textContent = name + " · vos " + T.length + " traductions sont enregistrées : le professeur les corrige, la note sur 20 vient ensuite.";
-  }
-}
-
-// --- circuit serveur (qcm-api) : la clé n'est pas dans la page ---
-function serverSubmit(name, letters, shortCode){
-  var sb = document.getElementById("submitBtn"); sb.disabled = true; sb.textContent = "Correction en cours…";
-  document.getElementById("finishNote").textContent = "Envoi au serveur de correction, patientez quelques secondes…";
-  var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null, tm = setTimeout(function(){ if (ctl) ctl.abort(); }, 15000);
-  fetch(API + "/submit/" + encodeURIComponent(QCM_ID), {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(T.length ? {name: name, answers: letters, texts: textsNow()} : {name: name, answers: letters}), signal: ctl ? ctl.signal : undefined})
-    .then(function(res){ return res.json(); })
-    .then(function(r){
-      clearTimeout(tm); if (!r || !r.ok) throw new Error((r && r.error) || "server");
-      var sc = {}, mx = {}; for (var i = 0; i < r.sections.length; i++) { sc[r.sections[i].name] = r.sections[i].sc; mx[r.sections[i].name] = r.sections[i].max; }
-      LAST = r; paintScore(name, r.out20, r.score, r.total, sc, mx);
-      document.getElementById("sendNote").innerHTML = "<b>Résultat enregistré.</b> Vous n'avez rien d'autre à envoyer." + (r.already ? " <b>Un résultat existait déjà pour ce nom : c'est le premier envoi qui compte.</b>" : "");
-      document.getElementById("mailZone").hidden = true;
-      showResult("Terminé — résultat enregistré", true); bigConfetti();
-      try { var st2 = load(); st2.__done = {name: name, out20: r.out20, score: r.score, total: r.total, sc: sc, mx: mx, shortCode: shortCode, server: true, already: !!r.already}; save(st2); } catch(e) {}
-    })
-    .catch(function(e){
-      clearTimeout(tm);
-      var mailHref = mailHrefFor(name, shortCode, null);
-      LAST = {fallback: true}; paintScore(name, null, null, null, null, null);
-      document.getElementById("rName").textContent = name + " · le serveur de correction n'a pas répondu (" + (e && e.message ? e.message : "réseau") + ")";
-      document.getElementById("sendNote").innerHTML = "<b>Le serveur n'a pas répondu.</b> Envoyez votre code par email : votre application Mail va s'ouvrir, appuyez sur Envoyer. Vous pouvez aussi réessayer « Terminer » quand le réseau revient. La note vous sera communiquée avec le bilan.";
-      document.getElementById("mailZone").hidden = false; document.getElementById("mailBtn").setAttribute("href", mailHref);
-      showResult("Réessayer « Terminer »"); sb.disabled = false; LAST = null;
-      var ins = document.querySelectorAll('.q input'); for (var i = 0; i < ins.length; i++) ins[i].disabled = false; document.body.classList.remove("done");
-      try { var st3 = load(); st3.__done = {name: name, shortCode: shortCode, mailHref: mailHref, fallback: true}; save(st3); } catch(e2) {}
-      setTimeout(function(){ try { window.location.href = mailHref; } catch(e3) {} }, 700);
-    });
-}
-
-// --- ancien circuit (API vide) : correction dans la page, code par email ---
-function localSubmit(name, letters, shortCode){
-  var items = [], score = 0, sc = {}, mx = {}, P = parts();
-  for (var p = 0; p < P.length; p++) { sc[P[p].tag] = 0; mx[P[p].tag] = 0; }
-  for (var k = 0; k < Q.length; k++) {
-    var q = Q[k], given = letters[k] === "-" ? "" : letters[k], ok = 0, txt = "(blanc)";
-    for (var o = 0; o < q.opts.length; o++) if (q.opts[o].L === given) { txt = given + " — " + q.opts[o].t; if (q.opts[o].ok) ok = 1; }
-    score += ok; sc[q.part] += ok; mx[q.part]++;
-    items.push({id: "q" + (q.n < 10 ? "0" + q.n : q.n), theme: q.theme, ok: ok, given: txt});
-  }
-  var out20 = Math.round(score * 20 / Q.length * 2) / 2;
-  var sections = []; for (var s = 0; s < P.length; s++) sections.push({name:P[s].tag, sc:sc[P[s].tag], max:mx[P[s].tag]});
-  LAST = {test: TEST_NAME, name: name, cls: CLASS_NAME, date: new Date().toLocaleDateString("fr-FR"), submitted: new Date().toISOString(),
-          score: score, total: Q.length, out20: out20, sections: sections, items: items};
-  var code = "GTEST1::" + btoa(unescape(encodeURIComponent(JSON.stringify(LAST))));
-  document.getElementById("exportCode").value = code;
-  paintScore(name, out20, score, Q.length, sc, mx);
-  var mailHref = mailHrefFor(name, shortCode, out20);
-  document.getElementById("mailBtn").setAttribute("href", mailHref);
-  showResult("Terminé — vérifiez que l'email est parti", true); bigConfetti();
-  try { var st2 = load(); st2.__done = {name: name, out20: out20, score: score, total: Q.length, sc: sc, mx: mx, shortCode: shortCode, code: code, mailHref: mailHref}; save(st2); } catch(e) {}
-  setTimeout(function(){ try { window.location.href = mailHref; } catch(e) {} }, 700);
-}
-
-function showResult(btnText, finished){
-  // Retour élèves 14/09/2026 : la carte résultat était SOUS la barre « Terminer » collée en bas de l'écran et le défilement
-  // « smooth » échouait sur téléphone → bouton grisé, « rien ne se passe ». Désormais : carte résultat remontée EN HAUT de la
-  // page (juste sous le titre), barre d'actions masquée quand il n'y a plus rien à faire, remontée immédiate sans animation.
-  document.body.classList.add("done");
-  var ins = document.querySelectorAll('.q input'); for (var d = 0; d < ins.length; d++) ins[d].disabled = true;
-  document.getElementById("finish").hidden = false; document.getElementById("progNote").hidden = true;
-  var sb = document.getElementById("submitBtn"); sb.disabled = true; sb.textContent = btnText || "Terminé";
-  var r = document.getElementById("result"); r.classList.add("show");
-  var hdr = document.querySelector("header"); if (r.previousElementSibling !== hdr) hdr.parentNode.insertBefore(r, hdr.nextSibling);
-  document.querySelector(".actions").hidden = !!finished;
-  document.getElementById("rStatus").textContent = finished ? "✓ " + (btnText || "Terminé") : "";
-  window.scrollTo(0, 0); setTimeout(function(){ window.scrollTo(0, 0); }, 60); setTimeout(function(){ window.scrollTo(0, 0); }, 400);
-}
-
-function restoreDone(d){
-  LAST = true;
-  document.getElementById("stuName").value = d.name; document.getElementById("stuName").readOnly = true;
-  document.getElementById("shortCode").value = d.shortCode || "";
-  if (d.server) {
-    paintScore(d.name, d.out20, d.score, d.total || Q.length, d.sc, d.mx);
-    document.getElementById("sendNote").innerHTML = "<b>Vous avez déjà terminé ce QCM : résultat enregistré.</b> Vous n'avez rien d'autre à envoyer.";
-    document.getElementById("mailZone").hidden = true; showResult("Terminé — résultat enregistré", true); return;
-  }
-  if (d.fallback) {
-    LAST = null; paintScore(d.name, null, null, null, null, null);
-    document.getElementById("sendNote").innerHTML = "<b>Votre résultat n'a pas pu être enregistré sur le serveur.</b> Appuyez sur « Terminer » pour réessayer, ou envoyez votre code par email avec le bouton vert.";
-    document.getElementById("mailZone").hidden = false; document.getElementById("mailBtn").setAttribute("href", d.mailHref);
-    showResult("Réessayer « Terminer »"); document.getElementById("submitBtn").disabled = false; document.getElementById("stuName").readOnly = false;
-    var ins = document.querySelectorAll('.q input'); for (var i = 0; i < ins.length; i++) ins[i].disabled = false; document.body.classList.remove("done"); return;
-  }
-  document.getElementById("exportCode").value = d.code || "";
-  paintScore(d.name, d.out20, d.score, d.total || Q.length, d.sc, d.mx);
-  document.getElementById("mailBtn").setAttribute("href", d.mailHref);
-  document.getElementById("sendNote").innerHTML = "<b>Vous avez déjà terminé ce QCM.</b> Si votre email n'est pas encore parti, appuyez sur le bouton vert (votre application Mail s'ouvre avec le code), ou copiez le code et envoyez-le à " + TEACHER + ".";
-  showResult("Terminé — vérifiez que l'email est parti", true);
-}
-
-function copyCode(){
-  var ta = document.getElementById("shortCode"), btn = document.getElementById("copyBtn"), done = false;
-  if (!ta.value) return;
-  ta.focus(); ta.select(); ta.setSelectionRange(0, 99999);
-  try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(ta.value); done = true; } else { done = document.execCommand("copy"); } }
-  catch(e) { try { done = document.execCommand("copy"); } catch(e2) {} }
-  btn.textContent = done ? "Code copié ✓" : "Sélectionnez le code ci-dessous et copiez-le";
-  setTimeout(function(){ btn.textContent = "Copier mon code"; }, 3000);
-}
-
-document.addEventListener("click", function(e){
-  var t = e.target, b = (t && t.closest) ? t.closest("[data-act]") : null; if (!b) return;
-  var act = b.getAttribute("data-act");
-  if (act === "submit") { e.preventDefault(); submit(); }
-  else if (act === "copy") { e.preventDefault(); copyCode(); }
-  else if (act === "reset") { e.preventDefault(); if (confirm("Effacer vos réponses et recommencer le QCM ?")) { try { localStorage.removeItem(STORE); } catch(e2) {} location.reload(); } }
-  else if (act === "mail") { if (!LAST) { e.preventDefault(); } }
-}, false);
-
-build();
 </script>
 </body>
 </html>
